@@ -984,9 +984,11 @@
       </div>
 
       <div class="hero-actions">
-        <a class="cta cta-primary" href="#desktop">Explore Desktop Preview</a>
+        <button id="hero-install-btn" class="cta cta-primary">❄ Copy Install Command</button>
+        <a class="cta cta-secondary" href="#desktop">Explore Desktop Preview</a>
         <a class="cta cta-secondary" href="#wallpapers">View 10 Wallpapers</a>
-        <button id="hero-snow-btn" class="cta cta-secondary">❄ Cycle Snowfall</button>
+        <a class="cta cta-secondary" href="https://github.com/tonydeagle/omarchy-omarchmas-theme" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        <button id="hero-snow-btn" class="cta cta-secondary">Cycle Snowfall</button>
       </div>
     </div>
   </section>
@@ -1533,6 +1535,9 @@
       cycleSnow();
     });
     document.getElementById("hero-snow-btn").addEventListener("click", cycleSnow);
+    document.getElementById("hero-install-btn").addEventListener("click", () => {
+      copyText("omarchy theme install https://github.com/tonydeagle/omarchy-omarchmas-theme");
+    });
     document.querySelectorAll(".popup-btn").forEach(b => {
       b.addEventListener("click", () => setSnowMode(b.dataset.snow));
     });

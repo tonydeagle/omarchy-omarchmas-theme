@@ -1,79 +1,100 @@
-# Omarchmas
+<div align="center">
 
-> *Cabin in the Woods meets Traditional Western Christmas* — a complete, drop-in custom theme and festive desktop experience for **Omarchy 4.5 (Hyprland + Quickshell)**.
+# ❄ Omarchmas
 
-![Omarchmas Preview](preview.png)
+### *Cabin in the Woods meets Traditional Western Christmas for Omarchy 4.5*
 
-## Aesthetic & Palette
+[![Live Showcase](https://img.shields.io/badge/❄_Live_Interactive_Showcase-e5a147?style=for-the-badge&logoColor=101512)](https://tonydeagle.github.io/omarchy-omarchmas-theme/)
+[![Omarchy 4.5](https://img.shields.io/badge/Omarchy-4.5+-6fa166?style=for-the-badge&labelColor=1a231f)](https://omarchy.org/themes/)
+[![Hyprland](https://img.shields.io/badge/Hyprland_+_Quickshell-db5c4a?style=for-the-badge&labelColor=1a231f)](https://hyprland.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-7cb0a3?style=for-the-badge&labelColor=1a231f)](LICENSE)
 
-Built around deep spruce-tinted charcoal timber surfaces, candlelit snow typography, warm **Hearth Amber Gold** accents, **Warm Balsam Pine** evergreens, and **Spiced Holly** highlights — high-contrast and comfortable for long sessions.
+<br/>
 
-| Role | Name | Hex |
-| :--- | :--- | :--- |
-| Background | Deep Spruce Charcoal | `#1a231f` |
-| Dark Surface | Hearth Timber | `#151c18` |
-| Elevated Surface | Warm Pine Paneling | `#243029` |
-| Selection | Evergreen Velvet | `#303e35` |
-| Foreground | Candlelit Snow | `#f5ede0` |
-| Primary Accent | Hearth Amber Gold | `#e5a147` |
-| Secondary / Pine | Warm Balsam Pine | `#6fa166` |
-| Urgent / Alert | Spiced Holly | `#db5c4a` |
-| Warmth / Ember | Glowing Ember | `#e07b3c` |
-| Winter Mist | Frosted Spruce | `#7cb0a3` |
-| Night Sky | Twilight Window | `#7a9bb5` |
-| Festive Depth | Mulled Wine | `#c4767d` |
+[![Omarchmas Preview](preview.png)](https://tonydeagle.github.io/omarchy-omarchmas-theme/)
 
-- **Active Window Border:** Hearth Amber Gold → Warm Balsam Pine (`45deg`) with a gentle 10-second firelight shimmer loop
-- **Window Effects:** Gentle rounding (`6px`), subtle amber active glow shadow, and frosted hearth blur across translucent Omarchy Shell surfaces
-- **Icons:** `Yaru-sage`
-- **Recommended Font:** `JetBrainsMono Nerd Font`
+*Click the preview above to open the **[interactive showcase](https://tonydeagle.github.io/omarchy-omarchmas-theme/)** with live snowfall, 4K fireplace video, palette swatches, and desktop mockups.*
 
-## Included Components
+</div>
 
-### Core Theme Files
-- `colors.toml` — Master palette (auto-renders Alacritty, Foot, Ghostty, Kitty, Neovim, Helix, VS Code, Chromium, Obsidian, fcitx5, keyboard RGB, and CLI themes)
-- `hyprland.lua` — Border gradient, slow firelight shimmer, gentle rounding, hearth shadow, frosted blur & layer rules
-- `shell.*.toml` — Frosted dark-spruce overrides for `bar`, `launcher`, `lock`, `menu`, `notifications`, `popups`, and `polkit`
-- `btop.theme` — Hand-tuned festive system monitor theme
-- `icons.theme` — `Yaru-sage`
-- `preview.png` — Theme switcher hero thumbnail (`2560×1440`)
-- `backgrounds/` — Curated winter cabin & festive photography plus a seamless **4K UHD (`3840×2160`)** looping fireplace & falling-snow video wallpaper (`omarchmas-living-hearth.mp4`)
+---
 
-### Festive Extras (`extras/`)
-- **Native Quickshell Plugin (`tonydeagle.omarchmas`):**
-  - Minimal `❄` Christmas countdown pill on the bar (automatically visible only when `omarchmas` is active)
-  - Left-click popup with live countdown, December progress bar, snowfall mode toggles (**Behind**, **Overlay**, **Off**), *Next Scene*, and *Warmth* controls
-  - Right-click quick-cycles click-through snowfall (`omarchy-shell tonydeagle.omarchmas cycleSnow`)
-- **Reversible `theme-set` Hook (`extras/hook/omarchmas-theme-hook.sh`):**
-  - Automatically activates the custom **OMARCHMAS** animated screensaver (`screensaver.txt`), evergreen pine Fastfetch logo (`about.txt`), festive Starship prompt (`omarchmas-starship.toml`), and cozy `4800K` candlelight screen warmth (`hyprsunset`) when switching to `omarchmas`
-  - Cleanly backs up and restores your original configs and display temperature whenever you switch to any other theme
+## 🎄 Quick Install
 
-## Installation
-
-### Quick Install (Core Theme)
-
-Install directly through Omarchy's built-in theme installer:
+Install **Omarchmas** directly with Omarchy's built-in theme manager:
 
 ```bash
 omarchy theme install https://github.com/tonydeagle/omarchy-omarchmas-theme
 ```
 
-This installs the full `colors.toml` palette (18+ themed apps), all 7 frosted `shell.*.toml` overlays, `btop.theme`, `Yaru-sage` icons, `preview.png`, and all 10 backgrounds (including the 4K looping `omarchmas-living-hearth.mp4` video wallpaper).
+> [!TIP]
+> **Recommended Font:** `omarchy font set "JetBrainsMono Nerd Font"` for crisp bar & terminal glyphs.
 
-### Full Omarchmas Experience (Optional Extras)
+---
 
-Because `omarchy theme install` restricts custom `.lua` files from cloned repos for safety, you can run the included installer script to unlock the full **Omarchmas** suite (Hyprland firelight border shimmer, gentle rounding & frosted hearth blur, click-through snowfall & Christmas countdown bar widget, OMARCHMAS screensaver, Fastfetch pine emblem, festive Starship prompt, and reversible `4800K` candlelight warmth hook):
+## 🔥 Full Festive Experience *(Optional Extras)*
+
+`omarchy theme install` applies the complete core theme (`colors.toml` across 18+ apps, all 7 frosted shell overlays, `btop.theme`, `Yaru-sage` icons, `preview.png`, and all 10 backgrounds including the 4K living-hearth video).
+
+To also unlock the **Omarchmas festive extras** — click-through desktop snowfall, the `❄` Christmas countdown bar pill & popup, animated **OMARCHMAS** screensaver, Fastfetch evergreen emblem, festive Starship prompt, Hyprland firelight border shimmer, and reversible `4800K` candlelight warmth — run:
 
 ```bash
 ~/.config/omarchy/themes/omarchmas/extras/install-omarchmas.sh
 omarchy theme set omarchmas
-omarchy font set "JetBrainsMono Nerd Font"
 ```
 
-> Want to preview everything in your browser first? Open [`omarchmas-showcase.html`](omarchmas-showcase.html) locally!
+> [!NOTE]
+> **100% Auto-Reversible:** Switching away to any other Omarchy theme automatically hides the snowfall & countdown widget and restores your original Starship prompt, screensaver, Fastfetch logo, and display temperature.
 
-### Handy Commands
-- Cycle wallpapers: `omarchy theme bg next` (or `Super+Ctrl+Space`)
-- Cycle snowfall mode: `omarchy-shell tonydeagle.omarchmas cycleSnow`
-- Preview screensaver: `omarchy-launch-screensaver force`
-- Check Fastfetch emblem: `fastfetch`
+---
+
+## 🎨 Color Palette
+
+Warm firelight tones over deep spruce-tinted charcoal (`~14:1` text contrast for comfortable long sessions):
+
+| Swatch | Name | Hex | Role |
+| :---: | :--- | :--- | :--- |
+| ![#101512](https://placehold.co/16x16/101512/101512.png) | **Midnight Spruce** | `#101512` | Deepest shadows & scrims |
+| ![#1a231f](https://placehold.co/16x16/1a231f/1a231f.png) | **Deep Spruce Charcoal** | `#1a231f` | Primary UI, bar & terminal background |
+| ![#303e35](https://placehold.co/16x16/303e35/303e35.png) | **Evergreen Velvet** | `#303e35` | Selection & active rows |
+| ![#f5ede0](https://placehold.co/16x16/f5ede0/f5ede0.png) | **Candlelit Snow** | `#f5ede0` | Primary foreground text |
+| ![#e5a147](https://placehold.co/16x16/e5a147/e5a147.png) | **Hearth Amber Gold** | `#e5a147` | Primary accent, highlights & keyboard RGB |
+| ![#6fa166](https://placehold.co/16x16/6fa166/6fa166.png) | **Warm Balsam Pine** | `#6fa166` | Secondary evergreen & border gradient end |
+| ![#db5c4a](https://placehold.co/16x16/db5c4a/db5c4a.png) | **Spiced Holly** | `#db5c4a` | Alerts, errors & active bar indicators |
+| ![#e07b3c](https://placehold.co/16x16/e07b3c/e07b3c.png) | **Glowing Ember** | `#e07b3c` | Warm firelight highlights & btop gauges |
+| ![#7cb0a3](https://placehold.co/16x16/7cb0a3/7cb0a3.png) | **Frosted Spruce** | `#7cb0a3` | Subtle winter frost accent |
+| ![#7a9bb5](https://placehold.co/16x16/7a9bb5/7a9bb5.png) | **Twilight Window** | `#7a9bb5` | Winter night sky accent |
+| ![#c4767d](https://placehold.co/16x16/c4767d/c4767d.png) | **Mulled Wine** | `#c4767d` | Festive berry depth |
+
+---
+
+## ✨ What's Included
+
+| Component | Details |
+| :--- | :--- |
+| **Core Palette (`colors.toml`)** | Auto-renders Alacritty, Foot, Ghostty, Kitty, Neovim, Helix, VS Code, Chromium, Obsidian, fcitx5, keyboard RGB, and CLI themes |
+| **Omarchy Shell (`shell.*.toml`)** | Matching frosted dark-spruce translucency (`0.82–0.92α`) and Gold → Balsam Pine borders across the bar, launcher, lock screen, menus, notifications, popups, and polkit |
+| **Hyprland (`hyprland.lua`)** | Gold → Balsam Pine active border with slow 10s firelight shimmer, gentle `6px` rounding, subtle amber active glow shadow, and frosted shell blur |
+| **Wallpapers (`backgrounds/`)** | 10 winter cabin & Christmas scenes including a seamless **4K UHD (`3840×2160`)** looping fireplace & window snowfall video (`omarchmas-living-hearth.mp4`) |
+| **System Monitor (`btop.theme`)** | Hand-tuned Gold / Pine / Holly / Ember boxes and hearth-toned meters |
+| **Shell Plugin (`tonydeagle.omarchmas`)** | Native Quickshell bar countdown (`❄ 22d`), popup card, and click-through snowfall (**Behind Windows**, **Overlay**, or **Off**) |
+| **Terminal & Screensaver Hook** | Auto-swaps custom **OMARCHMAS** `ttfx` screensaver, evergreen Fastfetch logo, festive `❄ ❯` Starship prompt, and `4800K` candlelight warmth |
+| **Icons (`icons.theme`)** | `Yaru-sage` |
+
+---
+
+## ⌨️ Handy Commands
+
+| Action | Command |
+| :--- | :--- |
+| Apply theme | `omarchy theme set omarchmas` |
+| Cycle wallpapers | `omarchy theme bg next` *(or `Super+Ctrl+Space`)* |
+| Cycle snowfall mode | `omarchy-shell tonydeagle.omarchmas cycleSnow` *(or right-click `❄` pill)* |
+| Preview screensaver | `omarchy-launch-screensaver force` |
+| View Fastfetch emblem | `fastfetch` |
+
+---
+
+<div align="center">
+  <sub>Warm hearth &amp; winter peace ❄ · Built for <a href="https://omarchy.org">Omarchy</a></sub>
+</div>
