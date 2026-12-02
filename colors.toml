@@ -1,0 +1,42 @@
+# Omarchmas — Cabin in the Woods meets Traditional Western Christmas
+mode = "dark"
+
+# Core accents & UI states
+accent = "#e5a147"
+selection = "#303e35"
+muted = "#697568"
+
+# Deep spruce-tinted charcoal surfaces
+background = "#1a231f"
+dark_background = "#151c18"
+darker_background = "#101512"
+lighter_background = "#243029"
+
+# Candlelit snow & warm linen foregrounds
+foreground = "#f5ede0"
+dark_foreground = "#878f80"
+light_foreground = "#d6ccb8"
+bright_foreground = "#fdf8f0"
+
+# Window & tab highlights (Hearth Amber Gold -> Warm Balsam Pine)
+active_border_color = "#e5a147"
+active_tab_background = "#303e35"
+hyprland_active_border = "rgba(e5a147ee) rgba(6fa166ee) 45deg"
+hyprland_inactive_border = "rgba(354238aa)"
+
+# Warmed festive ANSI palette
+red = "#db5c4a"
+orange = "#e07b3c"
+yellow = "#e5a147"
+green = "#6fa166"
+cyan = "#7cb0a3"
+blue = "#7a9bb5"
+magenta = "#c4767d"
+brown = "#9c663d"
+
+bright_red = "#ed7564"
+bright_yellow = "#f2bc6b"
+bright_green = "#8ab87f"
+bright_cyan = "#9ac9bc"
+bright_blue = "#97b5cc"
+bright_magenta = "#db9197"

@@ -1,0 +1,95 @@
+# Omarchmas — Cozy Cabin & Festive Hearth btop theme
+
+# Main background, empty for terminal default, need to be empty if you want transparent background
+theme[main_bg]="#1a231f"
+
+# Main text color
+theme[main_fg]="#f5ede0"
+
+# Title color for boxes
+theme[title]="#f5ede0"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="#e5a147"
+
+# Background color of selected item in processes box
+theme[selected_bg]="#303e35"
+
+# Foreground color of selected item in processes box
+theme[selected_fg]="#e5a147"
+
+# Color of inactive/disabled text
+theme[inactive_fg]="#697568"
+
+# Color of text appearing on top of graphs, i.e uptime and current network graph scaling
+theme[graph_text]="#d6ccb8"
+
+# Background color of the percentage meters
+theme[meter_bg]="#303e35"
+
+# Misc colors for processes box including mini cpu graphs, details memory graph and details status text
+theme[proc_misc]="#d6ccb8"
+
+# CPU, Memory, Network, Proc box outline colors (Hearth Gold, Balsam Pine, Spiced Holly, Glowing Ember)
+theme[cpu_box]="#e5a147"
+theme[mem_box]="#6fa166"
+theme[net_box]="#db5c4a"
+theme[proc_box]="#e07b3c"
+
+# Box divider line and small boxes line color
+theme[div_line]="#697568"
+
+# Temperature graph color (Balsam Pine -> Hearth Gold -> Spiced Holly)
+theme[temp_start]="#6fa166"
+theme[temp_mid]="#e5a147"
+theme[temp_end]="#db5c4a"
+
+# CPU graph colors (Balsam Pine -> Hearth Gold -> Glowing Ember)
+theme[cpu_start]="#6fa166"
+theme[cpu_mid]="#e5a147"
+theme[cpu_end]="#e07b3c"
+
+# Mem/Disk free meter (Frosted Spruce -> Twilight Window -> Balsam Pine)
+theme[free_start]="#7a9bb5"
+theme[free_mid]="#7cb0a3"
+theme[free_end]="#6fa166"
+
+# Mem/Disk cached meter (Twilight Window -> Frosted Spruce -> Mulled Wine)
+theme[cached_start]="#7a9bb5"
+theme[cached_mid]="#7cb0a3"
+theme[cached_end]="#c4767d"
+
+# Mem/Disk available meter (Hearth Gold -> Glowing Ember -> Spiced Holly)
+theme[available_start]="#e5a147"
+theme[available_mid]="#e07b3c"
+theme[available_end]="#db5c4a"
+
+# Mem/Disk used meter (Balsam Pine -> Hearth Gold -> Spiced Holly)
+theme[used_start]="#6fa166"
+theme[used_mid]="#e5a147"
+theme[used_end]="#db5c4a"
+
+# Download graph colors (Hearth Gold -> Glowing Ember -> Spiced Holly)
+theme[download_start]="#e5a147"
+theme[download_mid]="#e07b3c"
+theme[download_end]="#db5c4a"
+
+# Upload graph colors (Balsam Pine -> Frosted Spruce -> Twilight Window)
+theme[upload_start]="#6fa166"
+theme[upload_mid]="#7cb0a3"
+theme[upload_end]="#7a9bb5"
+
+# Process box color gradient for threads, mem and cpu usage
+theme[process_start]="#6fa166"
+theme[process_mid]="#e5a147"
+theme[process_end]="#db5c4a"
+
+# Graph gradient colors (spectrum shades from background to foreground)
+theme[gradient_color_0]="#1a231f"
+theme[gradient_color_1]="#243029"
+theme[gradient_color_2]="#303e35"
+theme[gradient_color_3]="#697568"
+theme[gradient_color_4]="#878f80"
+theme[gradient_color_5]="#d6ccb8"
+theme[gradient_color_6]="#f5ede0"
+theme[gradient_color_7]="#fdf8f0"

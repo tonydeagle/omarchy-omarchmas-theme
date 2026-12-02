@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "tonydeagle.omarchmas",
+  "name": "Omarchmas",
+  "version": "1.0.0",
+  "author": "tonydeagle",
+  "description": "Christmas countdown bar widget and gentle desktop snowfall for the Omarchmas theme",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Omarchmas",
+    "description": "Christmas countdown pill and snowfall controls",
+    "category": "Info",
+    "allowMultiple": false
+  }
+}

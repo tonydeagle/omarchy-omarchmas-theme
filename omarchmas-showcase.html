@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omarchmas — Cabin in the Woods × Traditional Christmas for Omarchy 4.5</title>
+  <style>
+    :root {
+      --darker-bg: #101512;
+      --dark-bg: #151c18;
+      --bg: #1a231f;
+      --lighter-bg: #243029;
+      --selection: #303e35;
+      --muted: #697568;
+      --dark-fg: #878f80;
+      --light-fg: #d6ccb8;
+      --fg: #f5ede0;
+      --bright-fg: #fdf8f0;
+
+      --accent: #e5a147;
+      --bright-gold: #f2bc6b;
+      --pine: #6fa166;
+      --bright-pine: #8ab87f;
+      --holly: #db5c4a;
+      --bright-holly: #ed7564;
+      --ember: #e07b3c;
+      --frost: #7cb0a3;
+      --twilight: #7a9bb5;
+      --mulled: #c4767d;
+      --cedar: #9c663d;
+
+      --radius: 6px;
+      --mono: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--darker-bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 90% 50% at 50% -10%, rgba(229, 161, 71, 0.10), transparent 65%),
+        radial-gradient(ellipse 70% 45% at 85% 25%, rgba(111, 161, 102, 0.08), transparent 60%),
+        var(--darker-bg);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Snowfall canvas mirroring Service.qml */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 5;
+      transition: opacity 0.35s ease;
+    }
+    #snow-canvas.mode-overlay { z-index: 90; opacity: 0.55; }
+    #snow-canvas.mode-behind  { z-index: 5;  opacity: 0.90; }
+    #snow-canvas.mode-off     { opacity: 0; }
+
+    /* Simulated Omarchy Shell Top Bar */
+    .shell-bar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      height: 36px;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      background: rgba(26, 35, 31, 0.88);
+      backdrop-filter: blur(12px) saturate(1.2);
+      -webkit-backdrop-filter: blur(12px) saturate(1.2);
+      border-bottom: 1px solid rgba(229, 161, 71, 0.22);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--fg);
+    }
+
+    .bar-left, .bar-center, .bar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bar-center { justify-content: center; }
+    .bar-right { justify-content: flex-end; }
+
+    .ws-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .ws-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+    .ws-dot:hover {
+      background: rgba(245, 237, 224, 0.08);
+      color: var(--fg);
+    }
+    .ws-dot.active {
+      background: rgba(229, 161, 71, 0.18);
+      color: var(--accent);
+      border: 1px solid rgba(229, 161, 71, 0.45);
+    }
+
+    .bar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .bar-pill:hover, .bar-pill.open {
+      background: rgba(229, 161, 71, 0.14);
+      border-color: rgba(229, 161, 71, 0.42);
+      color: var(--accent);
+    }
+    .bar-pill .flake { color: var(--accent); }
+
+    .bar-nav a {
+      color: var(--light-fg);
+      text-decoration: none;
+      padding: 3px 7px;
+      border-radius: 4px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .bar-nav a:hover {
+      color: var(--accent);
+      background: rgba(245, 237, 224, 0.06);
+    }
+
+    /* Interactive Omarchmas Bar Popup Card (mirroring BarWidget.qml) */
+    .omarchmas-popup {
+      position: fixed;
+      top: 44px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px) scale(0.97);
+      width: 290px;
+      padding: 16px;
+      border-radius: var(--radius);
+      background: rgba(26, 35, 31, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid transparent;
+      background-image:
+        linear-gradient(rgba(26, 35, 31, 0.94), rgba(26, 35, 31, 0.94)),
+        linear-gradient(45deg, #e5a147, #6fa166);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      box-shadow: 0 18px 45px rgba(10, 14, 12, 0.72), 0 0 22px rgba(229, 161, 71, 0.18);
+      z-index: 95;
+      font-family: var(--mono);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .omarchmas-popup.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+    .popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .popup-title { color: var(--accent); font-weight: 700; font-size: 13px; }
+    .popup-badge { color: var(--muted); font-size: 11px; }
+    .popup-headline { font-size: 17px; font-weight: 700; color: var(--bright-fg); }
+    .popup-sub { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+    .advent-track {
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(245, 237, 224, 0.12);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .advent-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--pine), var(--accent));
+      transition: width 0.4s ease;
+    }
+    .popup-sep {
+      height: 1px;
+      background: rgba(245, 237, 224, 0.10);
+      margin: 10px 0;
+    }
+    .popup-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .popup-btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .popup-btn {
+      padding: 6px 8px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--fg);
+      background: rgba(245, 237, 224, 0.04);
+      border: 1px solid rgba(245, 237, 224, 0.22);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .popup-btn:hover {
+      background: rgba(245, 237, 224, 0.10);
+      border-color: rgba(229, 161, 71, 0.45);
+    }
+    .popup-btn.active {
+      background: rgba(229, 161, 71, 0.18);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Animated Hearth-Shimmer Border (mirroring hyprland.lua borderangle loop) */
+    @property --border-angle {
+      syntax: "<angle>";
+      initial-value: 45deg;
+      inherits: false;
+    }
+    @keyframes hearthShimmer {
+      from { --border-angle: 0deg; }
+      to   { --border-angle: 360deg; }
+    }
+
+    .hearth-window {
+      border-radius: var(--radius);
+      border: 2px solid transparent;
+      background:
+        linear-gradient(rgba(26, 35, 31, 0.90), rgba(26, 35, 31, 0.90)) padding-box,
+        linear-gradient(var(--border-angle), rgba(229, 161, 71, 0.94), rgba(111, 161, 102, 0.94)) border-box;
+      box-shadow: 0 12px 38px rgba(10, 14, 12, 0.65), 0 0 22px rgba(229, 161, 71, 0.17);
+      animation: hearthShimmer 10s linear infinite;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    /* Hero Section with Live 4K Living Hearth Video */
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 24px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(229, 161, 71, 0.18);
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      filter: brightness(0.76) contrast(1.04);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        radial-gradient(circle at 32% 68%, rgba(229, 161, 71, 0.14), transparent 45%),
+        linear-gradient(180deg, rgba(16, 21, 18, 0.55) 0%, rgba(16, 21, 18, 0.35) 50%, rgba(16, 21, 18, 0.96) 100%);
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 10;
+      max-width: 820px;
+      width: 100%;
+      padding: 40px 44px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(229, 161, 71, 0.12);
+      border: 1px solid rgba(229, 161, 71, 0.35);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 6vw, 4.3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--bright-fg);
+      line-height: 1.08;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 24px rgba(229, 161, 71, 0.25);
+    }
+    h1 span {
+      background: linear-gradient(90deg, var(--bright-gold), var(--accent), var(--bright-pine));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 1.08rem;
+      color: var(--light-fg);
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .stat-box {
+      padding: 12px 10px;
+      border-radius: var(--radius);
+      background: rgba(16, 21, 18, 0.58);
+      border: 1px solid rgba(245, 237, 224, 0.10);
+    }
+    .stat-val {
+      font-family: var(--mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .stat-lbl {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .cta-primary {
+      background: linear-gradient(135deg, var(--accent), var(--ember));
+      color: var(--darker-bg);
+      border: 1px solid var(--bright-gold);
+    }
+    .cta-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .cta-secondary {
+      background: rgba(26, 35, 31, 0.8);
+      color: var(--fg);
+      border: 1px solid rgba(229, 161, 71, 0.35);
+    }
+    .cta-secondary:hover {
+      background: rgba(48, 62, 53, 0.9);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Main Content Container */
+    main {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 84px;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+    .section-kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pine);
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      color: var(--bright-fg);
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      color: var(--light-fg);
+      max-width: 680px;
+      font-size: 0.98rem;
+    }
+
+    /* Palette Grid */
+    .palette-group-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 22px 0 12px;
+    }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .swatch {
+      border-radius: var(--radius);
+      background: var(--bg);
+      border: 1px solid rgba(245, 237, 224, 0.10);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .swatch:hover {
+      transform: translateY(-2px);
+      border-color: rgba(229, 161, 71, 0.55);
+      box-shadow: 0 8px 24px rgba(10, 14, 12, 0.45);
+    }
+    .swatch-color {
+      height: 70px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 8px;
+    }
+    .swatch-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: rgba(16, 21, 18, 0.65);
+      color: var(--fg);
+      backdrop-filter: blur(4px);
+    }
+    .swatch-meta {
+      padding: 10px 12px;
+      font-family: var(--mono);
+    }
+    .swatch-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--fg);
+    }
+    .swatch-hex {
+      font-size: 12px;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+    .swatch-role {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Live Desktop Showcase Grid */
+    .desktop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 880px) {
+      .desktop-grid { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .sim-card {
+      padding: 20px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sim-titlebar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(245, 237, 224, 0.08);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .sim-titlebar strong { color: var(--fg); }
+
+    /* Terminal + Fastfetch + Starship */
+    .term-body {
+      background: var(--bg);
+      border-radius: 4px;
+      padding: 14px;
+      overflow-x: auto;
+      line-height: 1.48;
+      font-size: 12px;
+    }
+    .ff-flex {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      margin: 10px 0 14px;
+    }
+    .ff-tree {
+      color: var(--pine);
+      white-space: pre;
+      font-size: 10.5px;
+      line-height: 1.15;
+    }
+    .ff-tree .star { color: var(--accent); }
+    .ff-tree .trunk { color: var(--cedar); }
+    .ff-info {
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+    .ff-info .k { color: var(--pine); }
+    .ff-info .k2 { color: var(--twilight); }
+    .ff-info .k3 { color: var(--mulled); }
+    .dots-row {
+      display: inline-flex;
+      gap: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .dots-row i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* btop Simulation */
+    .btop-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btop-box {
+      border: 1px solid;
+      border-radius: 4px;
+      padding: 10px;
+      background: rgba(16, 21, 18, 0.5);
+      font-size: 11px;
+    }
+    .btop-box.cpu  { border-color: var(--accent); }
+    .btop-box.mem  { border-color: var(--pine); }
+    .btop-box.net  { border-color: var(--holly); }
+    .btop-box.proc { border-color: var(--ember); }
+    .btop-label { font-weight: 700; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .meter {
+      height: 7px;
+      border-radius: 3px;
+      background: var(--selection);
+      overflow: hidden;
+      margin: 5px 0;
+    }
+    .meter > span { display: block; height: 100%; border-radius: 3px; }
+
+    /* Frosted Launcher & Lock Screen Simulation */
+    .overlay-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .launcher-sim {
+      background: rgba(26, 35, 31, 0.90);
+      border-radius: var(--radius);
+      padding: 12px;
+      border: 1px solid rgba(229, 161, 71, 0.5);
+    }
+    .launcher-input {
+      padding: 7px 10px;
+      border-radius: 4px;
+      background: rgba(16, 21, 18, 0.55);
+      color: var(--fg);
+      margin-bottom: 8px;
+      border: 1px solid rgba(245, 237, 224, 0.12);
+    }
+    .launcher-row {
+      padding: 6px 10px;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--light-fg);
+    }
+    .launcher-row.selected {
+      background: rgba(229, 161, 71, 0.14);
+      border: 1px solid rgba(229, 161, 71, 0.40);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .lock-sim {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      padding: 26px 18px;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(rgba(16, 21, 18, 0.45), rgba(16, 21, 18, 0.55)),
+        url("preview.png") center/cover;
+    }
+    .lock-input {
+      width: 240px;
+      padding: 11px 16px;
+      text-align: center;
+      letter-spacing: 0.25em;
+      font-size: 15px;
+      color: var(--fg);
+      background: rgba(26, 35, 31, 0.82);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      border: 2px solid transparent;
+      background-image:
+        linear-gradient(rgba(26, 35, 31, 0.82), rgba(26, 35, 31, 0.82)),
+        linear-gradient(45deg, #e5a147, #6fa166);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+    }
+
+    /* Screensaver ASCII Preview */
+    .screensaver-pre {
+      background: #0b0f0d;
+      border-radius: 4px;
+      padding: 16px 12px;
+      overflow-x: auto;
+      font-size: 8.8px;
+      line-height: 1.18;
+      text-align: center;
+      background-image: linear-gradient(120deg, var(--pine) 0%, var(--accent) 45%, var(--bright-fg) 65%, var(--pine) 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: asciiGlow 7s ease-in-out infinite;
+    }
+    .screensaver-wrap {
+      background: #0b0f0d;
+      border-radius: 4px;
+      border: 1px solid rgba(229, 161, 71, 0.2);
+    }
+    @keyframes asciiGlow {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+
+    /* Wallpaper Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .wall-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg);
+      border: 1px solid rgba(245, 237, 224, 0.10);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .wall-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(229, 161, 71, 0.55);
+      box-shadow: 0 12px 30px rgba(10, 14, 12, 0.6);
+    }
+    .wall-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--darker-bg);
+      overflow: hidden;
+    }
+    .wall-media img, .wall-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .wall-card:hover .wall-media img,
+    .wall-card:hover .wall-media video {
+      transform: scale(1.03);
+    }
+    .wall-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(16, 21, 18, 0.78);
+      color: var(--accent);
+      border: 1px solid rgba(229, 161, 71, 0.4);
+      backdrop-filter: blur(4px);
+    }
+    .wall-caption {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .wall-caption span { color: var(--muted); font-size: 10.5px; }
+
+    /* What We Built Cards */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      padding: 20px 22px;
+      border-radius: var(--radius);
+      background: var(--bg);
+      border: 1px solid rgba(245, 237, 224, 0.10);
+      transition: border-color 0.18s ease;
+    }
+    .feature-card:hover { border-color: rgba(111, 161, 102, 0.45); }
+    .feature-icon {
+      font-family: var(--mono);
+      font-size: 12px;
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 4px;
+      background: rgba(229, 161, 71, 0.13);
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .feature-card h3 {
+      font-size: 1.05rem;
+      color: var(--bright-fg);
+      margin-bottom: 6px;
+    }
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--light-fg);
+      margin-bottom: 10px;
+    }
+    .file-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--dark-bg);
+      color: var(--frost);
+      border: 1px solid rgba(124, 176, 163, 0.25);
+    }
+
+    /* Quick Commands Box */
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .cmd-card {
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background: var(--dark-bg);
+      border: 1px solid rgba(245, 237, 224, 0.10);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .cmd-card:hover { border-color: var(--accent); }
+    .cmd-label { font-size: 11px; color: var(--muted); font-family: var(--mono); margin-bottom: 5px; }
+    .cmd-code { font-size: 12.5px; color: var(--accent); font-family: var(--mono); word-break: break-all; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(16, 21, 18, 0.90);
+      backdrop-filter: blur(10px);
+      display: none;
+      place-items: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: grid; }
+    .lightbox-inner {
+      max-width: 92vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .lightbox-inner img, .lightbox-inner video {
+      max-width: 90vw;
+      max-height: 80vh;
+      border-radius: var(--radius);
+      border: 2px solid rgba(229, 161, 71, 0.65);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    }
+    .lightbox-caption {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--fg);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 130;
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      background: rgba(26, 35, 31, 0.95);
+      border: 1px solid var(--accent);
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      padding: 36px 24px 48px;
+      border-top: 1px solid rgba(245, 237, 224, 0.08);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer strong { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas" class="mode-behind"></canvas>
+
+  <!-- Simulated Live Omarchy Shell Bar -->
+  <header class="shell-bar">
+    <div class="bar-left">
+      <span style="color: var(--accent); font-weight: 700;">❄ OMARCHMAS</span>
+      <div class="ws-dots">
+        <a class="ws-dot active" href="#top" title="Overview">1</a>
+        <a class="ws-dot" href="#palette" title="Palette">2</a>
+        <a class="ws-dot" href="#desktop" title="Desktop Preview">3</a>
+        <a class="ws-dot" href="#wallpapers" title="Wallpapers">4</a>
+        <a class="ws-dot" href="#built" title="What We Built">5</a>
+      </div>
+    </div>
+
+    <div class="bar-center">
+      <span id="bar-clock">Dec 02 · 22:00</span>
+      <button id="countdown-pill" class="bar-pill" title="Click for Omarchmas popup · Right-click to cycle snowfall">
+        <span class="flake">❄</span>
+        <span id="bar-countdown-text">22d</span>
+      </button>
+    </div>
+
+    <div class="bar-right bar-nav">
+      <a href="#palette">Palette</a>
+      <a href="#desktop">UI</a>
+      <a href="#wallpapers">Scenes</a>
+      <a href="#built">Build</a>
+    </div>
+  </header>
+
+  <!-- Interactive Omarchmas Bar Popup -->
+  <div id="omarchmas-popup" class="omarchmas-popup" role="dialog" aria-label="Omarchmas Controls">
+    <div class="popup-header">
+      <span class="popup-title">❄ Omarchmas</span>
+      <span id="popup-snow-badge" class="popup-badge">Snow: bg</span>
+    </div>
+    <div id="popup-headline" class="popup-headline">22 days, 2 hrs</div>
+    <div id="popup-sub" class="popup-sub">until Christmas Day</div>
+    <div class="advent-track">
+      <div id="advent-fill" class="advent-fill" style="width: 10%;"></div>
+    </div>
+    <div class="popup-sep"></div>
+    <div class="popup-label">SNOWFALL (LIVE PREVIEW)</div>
+    <div class="popup-btn-row">
+      <button class="popup-btn active" data-snow="behind">Behind</button>
+      <button class="popup-btn" data-snow="overlay">Overlay</button>
+      <button class="popup-btn" data-snow="off">Off</button>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <video class="hero-video" autoplay muted loop playsinline poster="preview.png">
+      <source src="backgrounds/omarchmas-living-hearth.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-scrim"></div>
+
+    <div class="hero-card hearth-window">
+      <div class="eyebrow">❄ Omarchy 4.5 Custom Theme &amp; Festive Suite</div>
+      <h1>Welcome to <span>Omarchmas</span></h1>
+      <p class="hero-desc">
+        <strong>Cabin in the Woods</strong> meets a <strong>Traditional Western Christmas</strong> —
+        deep spruce-tinted charcoal timber, candlelit snow typography, Hearth Amber Gold &amp; Warm Balsam Pine shimmer borders,
+        frosted hearth blur, native desktop snowfall, and a seamless 4K living fireplace wallpaper.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-val">18+</div>
+          <div class="stat-lbl">Themed Apps</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">4K UHD</div>
+          <div class="stat-lbl">Living Hearth Loop</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">4800K</div>
+          <div class="stat-lbl">Candlelight Tint</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">100%</div>
+          <div class="stat-lbl">Auto-Reversible</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="cta cta-primary" href="#desktop">Explore Desktop Preview</a>
+        <a class="cta cta-secondary" href="#wallpapers">View 10 Wallpapers</a>
+        <button id="hero-snow-btn" class="cta cta-secondary">❄ Cycle Snowfall</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- 1. Color Palette -->
+    <section id="palette">
+      <div class="section-head">
+        <div class="section-kicker">01 · Locked-In Palette (colors.toml)</div>
+        <h2>Warmed Spruce, Firelight Gold &amp; Candlelit Snow</h2>
+        <p class="section-sub">
+          Engineered for comfortable long sessions (~14:1 text contrast on deep spruce charcoal) while bathing every accent in warm firelight. Click any swatch to copy its hex code.
+        </p>
+      </div>
+
+      <div class="palette-group-title">Surfaces &amp; Candlelit Neutrals</div>
+      <div id="surfaces-grid" class="swatch-grid"></div>
+
+      <div class="palette-group-title">Festive Accents &amp; Semantic ANSI Palette</div>
+      <div id="accents-grid" class="swatch-grid"></div>
+    </section>
+
+    <!-- 2. Live Desktop UI Mockups -->
+    <section id="desktop">
+      <div class="section-head">
+        <div class="section-kicker">02 · Live Theme Elements</div>
+        <h2>Hyprland, Omarchy Shell, Terminal &amp; btop in Harmony</h2>
+        <p class="section-sub">
+          Every card below uses the real <strong>Omarchmas</strong> border gradient (rotating smoothly in a 10-second firelight shimmer), 6px gentle rounding, frosted translucency, and warm amber window shadow.
+        </p>
+      </div>
+
+      <div class="desktop-grid">
+        <!-- Terminal: Starship + Fastfetch -->
+        <div class="sim-card hearth-window">
+          <div class="sim-titlebar">
+            <strong>Terminal · Starship &amp; Fastfetch</strong>
+            <span>JetBrainsMono Nerd Font</span>
+          </div>
+          <div class="term-body">
+            <div>
+              <span style="color: var(--accent); font-weight: 700;">Omarchy Christmas Theme</span>
+              <span style="color: var(--frost); font-style: italic;"> main</span>
+              <span style="color: var(--pine);"> ✓ </span>
+              <span style="color: var(--accent);">❄ ❯</span>
+              <span style="color: var(--bright-fg);"> fastfetch</span>
+            </div>
+            <div class="ff-flex">
+              <div class="ff-tree"><span class="star">      ✦</span>
+     ▄█▄
+    ▄███▄
+   ▄█████▄
+  ▄███████▄
+    ▄███▄
+  ▄███████▄
+ ▄█████████▄
+▄███████████▄
+<span class="trunk">     ███
+  ▄▄▄███▄▄▄</span>
+  OMARCHMAS</div>
+              <div class="ff-info">
+                <div><span class="k">OS:</span> Omarchy 4.5.0-3</div>
+                <div><span class="k">WM:</span> Hyprland (Lua + Shimmer)</div>
+                <div><span class="k2">Theme:</span> omarchmas
+                  <span class="dots-row">
+                    <i style="background:#1a231f;border:1px solid #697568"></i>
+                    <i style="background:#db5c4a"></i>
+                    <i style="background:#6fa166"></i>
+                    <i style="background:#e5a147"></i>
+                    <i style="background:#7a9bb5"></i>
+                    <i style="background:#c4767d"></i>
+                    <i style="background:#7cb0a3"></i>
+                    <i style="background:#f5ede0"></i>
+                  </span>
+                </div>
+                <div><span class="k2">Icons:</span> Yaru-sage</div>
+                <div><span class="k2">Font:</span> JetBrainsMono Nerd Font</div>
+                <div><span class="k3">Warmth:</span> hyprsunset 4800K</div>
+              </div>
+            </div>
+            <div>
+              <span style="color: var(--pine);">~/.config/omarchy/themes/omarchmas</span>
+              <span style="color: var(--holly);"> ● </span>
+              <span style="color: var(--accent);">❄ ❯</span>
+              <span style="color: var(--muted);"> _</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- btop System Monitor -->
+        <div class="sim-card hearth-window">
+          <div class="sim-titlebar">
+            <strong>btop · Hand-Tuned Festive Monitor</strong>
+            <span>btop.theme</span>
+          </div>
+          <div class="btop-grid">
+            <div class="btop-box cpu">
+              <div class="btop-label" style="color: var(--accent);"><span>CPU</span><span>24%</span></div>
+              <div class="meter"><span style="width: 38%; background: linear-gradient(90deg, var(--pine), var(--accent), var(--ember));"></span></div>
+              <div style="color: var(--light-fg);">42°C · Hearth Idle</div>
+            </div>
+            <div class="btop-box mem">
+              <div class="btop-label" style="color: var(--pine);"><span>MEM</span><span>41%</span></div>
+              <div class="meter"><span style="width: 41%; background: linear-gradient(90deg, var(--twilight), var(--frost), var(--pine));"></span></div>
+              <div style="color: var(--light-fg);">13.1 / 32 GiB</div>
+            </div>
+            <div class="btop-box net">
+              <div class="btop-label" style="color: var(--holly);"><span>NET</span><span>▼ 4.2 MB/s</span></div>
+              <div class="meter"><span style="width: 64%; background: linear-gradient(90deg, var(--accent), var(--ember), var(--holly));"></span></div>
+              <div style="color: var(--light-fg);">▲ 620 KB/s</div>
+            </div>
+            <div class="btop-box proc">
+              <div class="btop-label" style="color: var(--ember);"><span>PROC</span><span>218</span></div>
+              <div style="color: var(--accent); background: var(--selection); padding: 2px 5px; border-radius: 3px;">omarchy-shell &nbsp; 1.2%</div>
+              <div style="color: var(--light-fg); padding: 2px 5px;">hyprland &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0.8%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frosted Launcher & Lock Screen -->
+        <div class="sim-card hearth-window">
+          <div class="sim-titlebar">
+            <strong>Omarchy Shell · Frosted Overlays</strong>
+            <span>shell.*.toml (0.82–0.92α)</span>
+          </div>
+          <div class="overlay-stack">
+            <div class="launcher-sim">
+              <div class="launcher-input">❯ omarchy theme set omarchmas</div>
+              <div class="launcher-row selected"><span>❄ Omarchmas — Cabin Hearth</span><span>Active</span></div>
+              <div class="launcher-row"><span>Terminal · Ghostty / Foot / Alacritty</span><span>App</span></div>
+              <div class="launcher-row"><span>Toggle Snowfall · Behind / Overlay / Off</span><span>Plugin</span></div>
+            </div>
+            <div class="lock-sim">
+              <div class="lock-input">●●●●●●●●</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated OMARCHMAS Screensaver -->
+        <div class="sim-card hearth-window">
+          <div class="sim-titlebar">
+            <strong>Screensaver · Custom ttfx ASCII Art</strong>
+            <span>screensaver.txt</span>
+          </div>
+          <div class="screensaver-wrap">
+            <pre class="screensaver-pre">        ✦                         ·     ✦                 ·
+                 ·                     ▄▄▄                        ✦
+                                     ▄█████▄       ·
+     ·        ✦                     ▄███████▄             ✦
+                                   ▄█████████▄
+                                  ▄███████████▄       ·
+                                   ▀█████████▀
+                                  ▄███████████▄
+                                 ▄█████████████▄
+                                ▄███████████████▄
+                                      ███
+  ·           ✦                       ███                    ·
+
+   ▄█████▄  ▄█████████▄  ▄███████ ▄███████  ▄███████ ▄█   █▄ ▄█████████▄  ▄███████ ▄███████
+  ███   ███ ███ ███ ███ ███   ███ ███   ███ ███      ███ ███ ███ ███ ███ ███   ███ ███
+  ███   ███ ███ ███ ███ ▄██▄▄▄███ ▄██▄▄▄██▀ ███     ▄███▄███ ███ ███ ███ ▄██▄▄▄███ ▀██████▄
+  ███   ███ ███ ███ ███ ███   ███ ███   ███ ███   █▄ ███ ███ ███ ███ ███ ███   ███      ███
+   ▀█████▀   ▀  ███  ▀  ███   ███ ███   ███ ███████▀ ███ ███  ▀  ███  ▀  ███   ███ ███████▀</pre>
+          </div>
+          <div style="font-size: 11px; color: var(--muted);">
+            Auto-swapped into <code style="color: var(--frost);">~/.config/omarchy/branding/screensaver.txt</code> on theme switch and restored cleanly on exit.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Wallpaper Gallery -->
+    <section id="wallpapers">
+      <div class="section-head">
+        <div class="section-kicker">03 · Curated Backgrounds (10 Scenes)</div>
+        <h2>Living 4K Hearth &amp; Winter Cabin Gallery</h2>
+        <p class="section-sub">
+          Click any wallpaper to view it full-size. Includes our seamless 4K looping fireplace &amp; snowfall video alongside your curated ultrawide cabins and winter photography.
+        </p>
+      </div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+
+    <!-- 4. What We Built -->
+    <section id="built">
+      <div class="section-head">
+        <div class="section-kicker">04 · Architecture &amp; Craftsmanship</div>
+        <h2>Everything We Built Together</h2>
+        <p class="section-sub">
+          Designed interactively across four phases and tailored specifically to <strong>Omarchy 4.5.0-3</strong>'s Lua Hyprland, Quickshell, and template-driven theme engine.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">MASTER PALETTE</div>
+          <h3>Template-Driven Color Engine</h3>
+          <p>Locked in a warm spruce-charcoal &amp; firelight palette that auto-renders 18 Omarchy templates across terminals, editors, browser, and CLI tools.</p>
+          <div class="file-chips">
+            <span class="chip">colors.toml</span>
+            <span class="chip">icons.theme</span>
+            <span class="chip">preview.png</span>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">HYPRLAND EFFECTS</div>
+          <h3>Hearth Shimmer &amp; Frosted Blur</h3>
+          <p>Gold → Balsam Pine active border with a calm 10-second rotating shimmer, 6px gentle rounding, soft amber window glow, and shell layer blur rules.</p>
+          <div class="file-chips">
+            <span class="chip">hyprland.lua</span>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">OMARCHY SHELL</div>
+          <h3>7 Frosted Surface Overrides</h3>
+          <p>Consistent translucent dark-spruce glass across the top bar, launcher, lock screen, menus, notifications, OSD popups, and polkit password dialogs.</p>
+          <div class="file-chips">
+            <span class="chip">shell.bar.toml</span>
+            <span class="chip">shell.launcher.toml</span>
+            <span class="chip">shell.lock.toml</span>
+            <span class="chip">shell.menu.toml</span>
+            <span class="chip">shell.polkit.toml</span>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">QUICKSHELL PLUGIN</div>
+          <h3>Desktop Snowfall &amp; Countdown</h3>
+          <p>Native dual-kind plugin (<code>tonydeagle.omarchmas</code>) with a click-through particle snowfall overlay and a bar countdown pill + popup that auto-hides on other themes.</p>
+          <div class="file-chips">
+            <span class="chip">manifest.json</span>
+            <span class="chip">Service.qml</span>
+            <span class="chip">BarWidget.qml</span>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">4K CINEMAGRAPH</div>
+          <h3>Seamless Living Hearth Video</h3>
+          <p>Upscaled &amp; Contrast Adaptive Sharpened to 3840×2160 with smooth firelight flicker, rising firebox embers, and drifting snow strictly inside the cabin windowpanes.</p>
+          <div class="file-chips">
+            <span class="chip">omarchmas-living-hearth.mp4</span>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">AUTO-REVERSIBLE HOOK</div>
+          <h3>Zero-Trace Theme Switching</h3>
+          <p>A <code>theme-set</code> hook swaps in the festive Starship prompt, Fastfetch pine tree, OMARCHMAS screensaver, and 4800K warmth — and restores your originals on exit.</p>
+          <div class="file-chips">
+            <span class="chip">omarchmas-theme-hook.sh</span>
+            <span class="chip">install-omarchmas.sh</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="palette-group-title" style="margin-top: 36px;">Quick Commands (Click to Copy)</div>
+      <div class="cmd-grid">
+        <div class="cmd-card" data-copy="omarchy theme set omarchmas">
+          <div class="cmd-label">ACTIVATE THEME</div>
+          <div class="cmd-code">omarchy theme set omarchmas</div>
+        </div>
+        <div class="cmd-card" data-copy="omarchy theme bg next">
+          <div class="cmd-label">NEXT WALLPAPER</div>
+          <div class="cmd-code">omarchy theme bg next</div>
+        </div>
+        <div class="cmd-card" data-copy="omarchy-shell tonydeagle.omarchmas cycleSnow">
+          <div class="cmd-label">CYCLE SNOWFALL</div>
+          <div class="cmd-code">omarchy-shell tonydeagle.omarchmas cycleSnow</div>
+        </div>
+        <div class="cmd-card" data-copy="omarchy-launch-screensaver force">
+          <div class="cmd-label">PREVIEW SCREENSAVER</div>
+          <div class="cmd-code">omarchy-launch-screensaver force</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Crafted for <strong>Omarchy 4.5</strong> · <strong>Omarchmas</strong> Theme Showcase · Warm Hearth &amp; Winter Peace ❄
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <div id="lightbox-media"></div>
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Copy Toast -->
+  <div id="toast" class="toast">Copied to clipboard</div>
+
+  <script>
+    // ---------- Palette Data ----------
+    const surfaces = [
+      { name: "Midnight Spruce",     hex: "#101512", role: "darker_background" },
+      { name: "Hearth Timber",       hex: "#151c18", role: "dark_background" },
+      { name: "Deep Spruce Charcoal",hex: "#1a231f", role: "background" },
+      { name: "Warm Pine Paneling",  hex: "#243029", role: "lighter_background" },
+      { name: "Evergreen Velvet",    hex: "#303e35", role: "selection" },
+      { name: "Warm Mossy Pine",     hex: "#697568", role: "muted" },
+      { name: "Sage Ash",            hex: "#878f80", role: "dark_foreground" },
+      { name: "Warm Linen",          hex: "#d6ccb8", role: "light_foreground" },
+      { name: "Candlelit Snow",      hex: "#f5ede0", role: "foreground" },
+      { name: "Warm Snowfall",       hex: "#fdf8f0", role: "bright_foreground" },
+    ];
+
+    const accents = [
+      { name: "Hearth Amber Gold",   hex: "#e5a147", role: "accent / yellow" },
+      { name: "Candlelight Gold",    hex: "#f2bc6b", role: "bright_yellow" },
+      { name: "Warm Balsam Pine",    hex: "#6fa166", role: "green (secondary)" },
+      { name: "Fir Needle",          hex: "#8ab87f", role: "bright_green" },
+      { name: "Spiced Holly",        hex: "#db5c4a", role: "red (alert)" },
+      { name: "Cranberry Glow",      hex: "#ed7564", role: "bright_red" },
+      { name: "Glowing Ember",       hex: "#e07b3c", role: "orange" },
+      { name: "Frosted Spruce",      hex: "#7cb0a3", role: "cyan" },
+      { name: "Twilight Window",     hex: "#7a9bb5", role: "blue" },
+      { name: "Mulled Wine",         hex: "#c4767d", role: "magenta" },
+      { name: "Toasted Cedar",       hex: "#9c663d", role: "brown" },
+    ];
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Copied " + text));
+      } else {
+        showToast(text);
+      }
+    }
+
+    function renderSwatches(list, containerId) {
+      const grid = document.getElementById(containerId);
+      list.forEach(s => {
+        const card = document.createElement("div");
+        card.className = "swatch";
+        card.innerHTML = `
+          <div class="swatch-color" style="background:${s.hex};">
+            <span class="swatch-tag">copy</span>
+          </div>
+          <div class="swatch-meta">
+            <div class="swatch-name">${s.name}</div>
+            <div class="swatch-hex">${s.hex}</div>
+            <div class="swatch-role">${s.role}</div>
+          </div>
+        `;
+        card.addEventListener("click", () => copyText(s.hex));
+        grid.appendChild(card);
+      });
+    }
+    renderSwatches(surfaces, "surfaces-grid");
+    renderSwatches(accents, "accents-grid");
+
+    // Copy command cards
+    document.querySelectorAll(".cmd-card").forEach(c => {
+      c.addEventListener("click", () => copyText(c.dataset.copy));
+    });
+
+    // ---------- Wallpaper Gallery ----------
+    const wallpapers = [
+      { file: "backgrounds/omarchmas-living-hearth.mp4", title: "Living Cabin Hearth", meta: "3840×2160 · 4K Loop", video: true },
+      { file: "backgrounds/Gemini_Generated_Image_3sgxqg3sgxqg3sgx.jpg", title: "Frosted Window Lanterns", meta: "3200×1344 · 21:9" },
+      { file: "backgrounds/Gemini_Generated_Image_521zt4521zt4521z.jpg", title: "Western Mountain Cabin", meta: "3200×1344 · 21:9" },
+      { file: "backgrounds/Gemini_Generated_Image_c9zxsqc9zxsqc9zx.jpg", title: "Snowy Spruce Retreat", meta: "3200×1344 · 21:9" },
+      { file: "backgrounds/omarchmas-evergreen-glow.jpg", title: "Evergreen & Brass Glow", meta: "Palette-Matched" },
+      { file: "backgrounds/aaron-burden-wPy71r8Hi_s-unsplash.jpg", title: "Golden Frost Crystal", meta: "4170×3128" },
+      { file: "backgrounds/annie-spratt-V705bwrTnQI-unsplash.jpg", title: "Frosted Tree Bokeh", meta: "3999×2662" },
+      { file: "backgrounds/brigitta-schneiter-_SB32j-cVrU-unsplash.jpg", title: "Winter Forest Tomten", meta: "5184×3456" },
+      { file: "backgrounds/joel-jasmin-forestbird-efuwb5eBDrI-unsplash.jpg", title: "Alpine Pines & Mist", meta: "5701×3801" },
+      { file: "backgrounds/pigoff-photography-zSGFGTed0zw-unsplash.jpg", title: "Golden Snow Road", meta: "3000×2250" },
+    ];
+
+    const gallery = document.getElementById("gallery-grid");
+    const lightbox = document.getElementById("lightbox");
+    const lbMedia = document.getElementById("lightbox-media");
+    const lbCap = document.getElementById("lightbox-caption");
+
+    wallpapers.forEach(w => {
+      const card = document.createElement("div");
+      card.className = "wall-card";
+      card.innerHTML = `
+        <div class="wall-media">
+          ${w.video
+            ? `<video autoplay muted loop playsinline poster="preview.png"><source src="${w.file}" type="video/mp4"></video><span class="wall-badge">4K VIDEO LOOP</span>`
+            : `<img src="${w.file}" alt="${w.title}" loading="lazy" />`}
+        </div>
+        <div class="wall-caption">
+          <strong>${w.title}</strong>
+          <span>${w.meta}</span>
+        </div>
+      `;
+      card.addEventListener("click", () => {
+        lbMedia.innerHTML = w.video
+          ? `<video autoplay muted loop controls playsinline><source src="${w.file}" type="video/mp4"></video>`
+          : `<img src="${w.file}" alt="${w.title}" />`;
+        lbCap.textContent = `${w.title} — ${w.meta}`;
+        lightbox.classList.add("open");
+      });
+      gallery.appendChild(card);
+    });
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove("open");
+        lbMedia.innerHTML = "";
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        lightbox.classList.remove("open");
+        lbMedia.innerHTML = "";
+        popup.classList.remove("open");
+        pill.classList.remove("open");
+      }
+    });
+
+    // ---------- Live Countdown & Clock (mirroring BarWidget.qml) ----------
+    function updateClockAndCountdown() {
+      const now = new Date();
+      const clockStr = now.toLocaleString(undefined, { weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+      document.getElementById("bar-clock").textContent = clockStr;
+
+      const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+      if (m === 11 && d === 25) {
+        document.getElementById("bar-countdown-text").textContent = "Dec 25";
+        document.getElementById("popup-headline").textContent = "Merry Omarchmas!";
+        document.getElementById("popup-sub").textContent = "Warm hearth & winter peace";
+        document.getElementById("advent-fill").style.width = "100%";
+        return;
+      }
+      const targetYear = (m === 11 && d > 25) ? y + 1 : y;
+      const target = new Date(targetYear, 11, 25, 0, 0, 0);
+      const diffMs = Math.max(0, target - now);
+      const totalMin = Math.floor(diffMs / 60000);
+      const days = Math.floor(totalMin / 1440);
+      const hours = Math.floor((totalMin % 1440) / 60);
+      const mins = totalMin % 60;
+
+      document.getElementById("bar-countdown-text").textContent = days > 0 ? `${days}d` : `${hours}h`;
+      document.getElementById("popup-headline").textContent = days > 0
+        ? `${days} ${days === 1 ? "day" : "days"}, ${hours} ${hours === 1 ? "hr" : "hrs"}`
+        : `${hours} ${hours === 1 ? "hr" : "hrs"}, ${mins} min`;
+      document.getElementById("popup-sub").textContent = "until Christmas Day";
+
+      let prog = 0;
+      if (m === 11 && d < 25) {
+        const s = new Date(y, 11, 1).getTime();
+        const e = new Date(y, 11, 25).getTime();
+        prog = Math.max(4, Math.min(100, ((now.getTime() - s) / (e - s)) * 100));
+      }
+      document.getElementById("advent-fill").style.width = prog.toFixed(1) + "%";
+    }
+    updateClockAndCountdown();
+    setInterval(updateClockAndCountdown, 30000);
+
+    // ---------- Snowfall Engine (mirroring Service.qml) ----------
+    const snowCanvas = document.getElementById("snow-canvas");
+    const ctx = snowCanvas.getContext("2d");
+    let snowMode = "behind";
+    let flakes = [];
+
+    function resizeSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      flakes = Array.from({ length: 58 }, () => {
+        const depth = Math.random();
+        return {
+          x: Math.random() * snowCanvas.width,
+          y: Math.random() * snowCanvas.height,
+          r: 1.0 + depth * 2.5,
+          vy: 14 + depth * 28,
+          drift: 8 + depth * 18,
+          phase: Math.random() * Math.PI * 2,
+          freq: 0.45 + Math.random() * 0.65,
+          alpha: 0.25 + depth * 0.50,
+          warm: Math.random() < 0.14
+        };
+      });
+    }
+    window.addEventListener("resize", resizeSnow);
+    resizeSnow();
+
+    let lastTs = performance.now();
+    let elapsed = 0;
+    function tickSnow(ts) {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      if (snowMode !== "off") {
+        elapsed += dt;
+        const w = snowCanvas.width, h = snowCanvas.height;
+        ctx.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+          f.y += f.vy * dt;
+          f.x += Math.sin(elapsed * f.freq + f.phase) * f.drift * dt;
+          if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+          if (f.x < -6) f.x = w + 6;
+          else if (f.x > w + 6) f.x = -6;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = f.warm
+            ? `rgba(229, 161, 71, ${(f.alpha * 0.8).toFixed(3)})`
+            : `rgba(245, 237, 224, ${f.alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(tickSnow);
+    }
+    requestAnimationFrame(tickSnow);
+
+    function setSnowMode(mode) {
+      snowMode = mode;
+      snowCanvas.className = "mode-" + mode;
+      document.getElementById("popup-snow-badge").textContent =
+        mode === "off" ? "Snow off" : (mode === "overlay" ? "Snow: top" : "Snow: bg");
+      document.querySelectorAll(".popup-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.snow === mode);
+      });
+    }
+
+    function cycleSnow() {
+      const order = ["behind", "overlay", "off"];
+      setSnowMode(order[(order.indexOf(snowMode) + 1) % order.length]);
+      showToast("Snowfall: " + snowMode);
+    }
+
+    const pill = document.getElementById("countdown-pill");
+    const popup = document.getElementById("omarchmas-popup");
+    pill.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = popup.classList.toggle("open");
+      pill.classList.toggle("open", isOpen);
+    });
+    pill.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      cycleSnow();
+    });
+    document.getElementById("hero-snow-btn").addEventListener("click", cycleSnow);
+    document.querySelectorAll(".popup-btn").forEach(b => {
+      b.addEventListener("click", () => setSnowMode(b.dataset.snow));
+    });
+    document.addEventListener("click", (e) => {
+      if (!popup.contains(e.target) && e.target !== pill) {
+        popup.classList.remove("open");
+        pill.classList.remove("open");
+      }
+    });
+  </script>
+</body>
+</html>

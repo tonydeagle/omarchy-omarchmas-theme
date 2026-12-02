@@ -1,0 +1,11 @@
+background       = "#1a231f"
+background-alpha = 0.82
+text             = "#f5ede0"
+placeholder      = "#b3ab9c"
+text-error       = "#db5c4a"
+border           = "hyprland.active-border"
+border-active    = "hyprland.active-border"
+border-error     = "#db5c4a"
+border-alpha     = 1.0
+selection        = "#e5a147"
+selection-alpha  = 0.45

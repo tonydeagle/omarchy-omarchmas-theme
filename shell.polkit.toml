@@ -1,0 +1,10 @@
+background       = "#1a231f"
+background-alpha = 0.92
+text             = "#f5ede0"
+text-error       = "#db5c4a"
+border           = "hyprland.active-border"
+border-error     = "#db5c4a"
+border-alpha     = 1.0
+scrim            = "#101512"
+scrim-alpha      = 0.45
+accent           = "#e5a147"
