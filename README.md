@@ -13,7 +13,7 @@
 
 [![Omarchmas Preview](preview.png)](https://tonydeagle.github.io/omarchy-omarchmas-theme/)
 
-*Click the preview above to open the **[interactive showcase](https://tonydeagle.github.io/omarchy-omarchmas-theme/)** with live snowfall, 4K fireplace video, palette swatches, and desktop mockups.*
+*Click the preview above to open the **[interactive showcase](https://tonydeagle.github.io/omarchy-omarchmas-theme/)** with click-to-copy color swatches, UI previews, and the full wallpaper gallery.*
 
 </div>
 
@@ -28,23 +28,7 @@ omarchy theme install https://github.com/tonydeagle/omarchy-omarchmas-theme
 ```
 
 > [!TIP]
-> **Recommended Font:** `omarchy font set "JetBrainsMono Nerd Font"` for crisp bar & terminal glyphs.
-
----
-
-## 🔥 Full Festive Experience *(Optional Extras)*
-
-`omarchy theme install` applies the complete core theme (`colors.toml` across 18+ apps, all 7 frosted shell overlays, `btop.theme`, `Yaru-sage` icons, `preview.png`, and all 10 backgrounds including the 4K living-hearth video).
-
-To also unlock the **Omarchmas festive extras** — click-through desktop snowfall, the `❄` Christmas countdown bar pill & popup, animated **OMARCHMAS** screensaver, Fastfetch evergreen emblem, festive Starship prompt, Hyprland firelight border shimmer, and reversible `4800K` candlelight warmth — run:
-
-```bash
-~/.config/omarchy/themes/omarchmas/extras/install-omarchmas.sh
-omarchy theme set omarchmas
-```
-
-> [!NOTE]
-> **100% Auto-Reversible:** Switching away to any other Omarchy theme automatically hides the snowfall & countdown widget and restores your original Starship prompt, screensaver, Fastfetch logo, and display temperature.
+> **Recommended Font:** `omarchy font set "JetBrainsMono Nerd Font"` for crisp bar and terminal glyphs.
 
 ---
 
@@ -72,14 +56,11 @@ Warm firelight tones over deep spruce-tinted charcoal (`~14:1` text contrast for
 
 | Component | Details |
 | :--- | :--- |
-| **Core Palette (`colors.toml`)** | Auto-renders Alacritty, Foot, Ghostty, Kitty, Neovim, Helix, VS Code, Chromium, Obsidian, fcitx5, keyboard RGB, and CLI themes |
+| **Core Palette (`colors.toml`)** | Master color table that auto-renders Hyprland borders (Hearth Amber Gold → Warm Balsam Pine `45deg`), Alacritty, Foot, Ghostty, Kitty, Neovim, Helix, VS Code, Chromium, Obsidian, fcitx5, keyboard RGB, and CLI themes |
 | **Omarchy Shell (`shell.*.toml`)** | Matching frosted dark-spruce translucency (`0.82–0.92α`) and Gold → Balsam Pine borders across the bar, launcher, lock screen, menus, notifications, popups, and polkit |
-| **Hyprland (`hyprland.lua`)** | Gold → Balsam Pine active border with slow 10s firelight shimmer, gentle `6px` rounding, subtle amber active glow shadow, and frosted shell blur |
-| **Wallpapers (`backgrounds/`)** | 10 winter cabin & Christmas scenes including a seamless **4K UHD (`3840×2160`)** looping fireplace & window snowfall video (`omarchmas-living-hearth.mp4`) |
 | **System Monitor (`btop.theme`)** | Hand-tuned Gold / Pine / Holly / Ember boxes and hearth-toned meters |
-| **Shell Plugin (`tonydeagle.omarchmas`)** | Native Quickshell bar countdown (`❄ 22d`), popup card, and click-through snowfall (**Behind Windows**, **Overlay**, or **Off**) |
-| **Terminal & Screensaver Hook** | Auto-swaps custom **OMARCHMAS** `ttfx` screensaver, evergreen Fastfetch logo, festive `❄ ❯` Starship prompt, and `4800K` candlelight warmth |
 | **Icons (`icons.theme`)** | `Yaru-sage` |
+| **Wallpapers (`backgrounds/`)** | 9 optimized `.webp` winter cabin & Christmas scenes plus a seamless **4K UHD (`3840×2160`)** looping fireplace & window snowfall video (`omarchmas-living-hearth.mp4`) |
 
 ---
 
@@ -89,9 +70,7 @@ Warm firelight tones over deep spruce-tinted charcoal (`~14:1` text contrast for
 | :--- | :--- |
 | Apply theme | `omarchy theme set omarchmas` |
 | Cycle wallpapers | `omarchy theme bg next` *(or `Super+Ctrl+Space`)* |
-| Cycle snowfall mode | `omarchy-shell tonydeagle.omarchmas cycleSnow` *(or right-click `❄` pill)* |
-| Preview screensaver | `omarchy-launch-screensaver force` |
-| View Fastfetch emblem | `fastfetch` |
+| Set recommended font | `omarchy font set "JetBrainsMono Nerd Font"` |
 
 ---
 

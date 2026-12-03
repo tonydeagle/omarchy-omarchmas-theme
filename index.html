@@ -58,7 +58,7 @@
       overflow-x: hidden;
     }
 
-    /* Snowfall canvas mirroring Service.qml */
+    /* Ambient showcase snowfall */
     #snow-canvas {
       position: fixed;
       inset: 0;
@@ -68,9 +68,7 @@
       z-index: 5;
       transition: opacity 0.35s ease;
     }
-    #snow-canvas.mode-overlay { z-index: 90; opacity: 0.55; }
-    #snow-canvas.mode-behind  { z-index: 5;  opacity: 0.90; }
-    #snow-canvas.mode-off     { opacity: 0; }
+    #snow-canvas.off { opacity: 0; }
 
     /* Simulated Omarchy Shell Top Bar */
     .shell-bar {
@@ -139,7 +137,7 @@
       cursor: pointer;
       transition: all 0.16s ease;
     }
-    .bar-pill:hover, .bar-pill.open {
+    .bar-pill:hover {
       background: rgba(229, 161, 71, 0.14);
       border-color: rgba(229, 161, 71, 0.42);
       color: var(--accent);
@@ -158,117 +156,14 @@
       background: rgba(245, 237, 224, 0.06);
     }
 
-    /* Interactive Omarchmas Bar Popup Card (mirroring BarWidget.qml) */
-    .omarchmas-popup {
-      position: fixed;
-      top: 44px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-6px) scale(0.97);
-      width: 290px;
-      padding: 16px;
-      border-radius: var(--radius);
-      background: rgba(26, 35, 31, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 2px solid transparent;
-      background-image:
-        linear-gradient(rgba(26, 35, 31, 0.94), rgba(26, 35, 31, 0.94)),
-        linear-gradient(45deg, #e5a147, #6fa166);
-      background-origin: border-box;
-      background-clip: padding-box, border-box;
-      box-shadow: 0 18px 45px rgba(10, 14, 12, 0.72), 0 0 22px rgba(229, 161, 71, 0.18);
-      z-index: 95;
-      font-family: var(--mono);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    .omarchmas-popup.open {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0) scale(1);
-    }
-    .popup-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .popup-title { color: var(--accent); font-weight: 700; font-size: 13px; }
-    .popup-badge { color: var(--muted); font-size: 11px; }
-    .popup-headline { font-size: 17px; font-weight: 700; color: var(--bright-fg); }
-    .popup-sub { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
-    .advent-track {
-      height: 6px;
-      border-radius: 99px;
-      background: rgba(245, 237, 224, 0.12);
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-    .advent-fill {
-      height: 100%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--pine), var(--accent));
-      transition: width 0.4s ease;
-    }
-    .popup-sep {
-      height: 1px;
-      background: rgba(245, 237, 224, 0.10);
-      margin: 10px 0;
-    }
-    .popup-label {
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      margin-bottom: 8px;
-      font-weight: 700;
-    }
-    .popup-btn-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .popup-btn {
-      padding: 6px 8px;
-      border-radius: 4px;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--fg);
-      background: rgba(245, 237, 224, 0.04);
-      border: 1px solid rgba(245, 237, 224, 0.22);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .popup-btn:hover {
-      background: rgba(245, 237, 224, 0.10);
-      border-color: rgba(229, 161, 71, 0.45);
-    }
-    .popup-btn.active {
-      background: rgba(229, 161, 71, 0.18);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    /* Animated Hearth-Shimmer Border (mirroring hyprland.lua borderangle loop) */
-    @property --border-angle {
-      syntax: "<angle>";
-      initial-value: 45deg;
-      inherits: false;
-    }
-    @keyframes hearthShimmer {
-      from { --border-angle: 0deg; }
-      to   { --border-angle: 360deg; }
-    }
-
+    /* Hearth Amber Gold -> Warm Balsam Pine Border */
     .hearth-window {
       border-radius: var(--radius);
       border: 2px solid transparent;
       background:
         linear-gradient(rgba(26, 35, 31, 0.90), rgba(26, 35, 31, 0.90)) padding-box,
-        linear-gradient(var(--border-angle), rgba(229, 161, 71, 0.94), rgba(111, 161, 102, 0.94)) border-box;
-      box-shadow: 0 12px 38px rgba(10, 14, 12, 0.65), 0 0 22px rgba(229, 161, 71, 0.17);
-      animation: hearthShimmer 10s linear infinite;
+        linear-gradient(45deg, rgba(229, 161, 71, 0.94), rgba(111, 161, 102, 0.94)) border-box;
+      box-shadow: 0 12px 38px rgba(10, 14, 12, 0.65), 0 0 22px rgba(229, 161, 71, 0.15);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
@@ -546,45 +441,24 @@
     }
     .sim-titlebar strong { color: var(--fg); }
 
-    /* Terminal + Fastfetch + Starship */
+    /* Terminal Preview */
     .term-body {
       background: var(--bg);
       border-radius: 4px;
       padding: 14px;
       overflow-x: auto;
-      line-height: 1.48;
+      line-height: 1.55;
       font-size: 12px;
     }
-    .ff-flex {
-      display: flex;
-      gap: 18px;
-      align-items: center;
-      margin: 10px 0 14px;
-    }
-    .ff-tree {
-      color: var(--pine);
-      white-space: pre;
-      font-size: 10.5px;
-      line-height: 1.15;
-    }
-    .ff-tree .star { color: var(--accent); }
-    .ff-tree .trunk { color: var(--cedar); }
-    .ff-info {
-      font-size: 11.5px;
-      line-height: 1.55;
-    }
-    .ff-info .k { color: var(--pine); }
-    .ff-info .k2 { color: var(--twilight); }
-    .ff-info .k3 { color: var(--mulled); }
     .dots-row {
       display: inline-flex;
-      gap: 4px;
+      gap: 5px;
       margin-left: 6px;
       vertical-align: middle;
     }
     .dots-row i {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       display: inline-block;
     }
@@ -658,7 +532,7 @@
       place-items: center;
       background:
         linear-gradient(rgba(16, 21, 18, 0.45), rgba(16, 21, 18, 0.55)),
-        url("preview.png") center/cover;
+        url("backgrounds/Gemini_Generated_Image_3sgxqg3sgxqg3sgx.webp") center/cover;
     }
     .lock-input {
       width: 240px;
@@ -678,30 +552,13 @@
       background-clip: padding-box, border-box;
     }
 
-    /* Screensaver ASCII Preview */
-    .screensaver-pre {
-      background: #0b0f0d;
+    /* Real Desktop Preview Card */
+    .real-shot-img {
+      width: 100%;
       border-radius: 4px;
-      padding: 16px 12px;
-      overflow-x: auto;
-      font-size: 8.8px;
-      line-height: 1.18;
-      text-align: center;
-      background-image: linear-gradient(120deg, var(--pine) 0%, var(--accent) 45%, var(--bright-fg) 65%, var(--pine) 100%);
-      background-size: 220% 100%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: asciiGlow 7s ease-in-out infinite;
-    }
-    .screensaver-wrap {
-      background: #0b0f0d;
-      border-radius: 4px;
-      border: 1px solid rgba(229, 161, 71, 0.2);
-    }
-    @keyframes asciiGlow {
-      0%, 100% { background-position: 0% 50%; }
-      50%      { background-position: 100% 50%; }
+      display: block;
+      cursor: pointer;
+      border: 1px solid rgba(245, 237, 224, 0.12);
     }
 
     /* Wallpaper Gallery */
@@ -764,7 +621,7 @@
     }
     .wall-caption span { color: var(--muted); font-size: 10.5px; }
 
-    /* What We Built Cards */
+    /* What's Included Cards */
     .feature-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -816,7 +673,7 @@
     /* Quick Commands Box */
     .cmd-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 12px;
     }
     .cmd-card {
@@ -897,9 +754,9 @@
   </style>
 </head>
 <body>
-  <canvas id="snow-canvas" class="mode-behind"></canvas>
+  <canvas id="snow-canvas"></canvas>
 
-  <!-- Simulated Live Omarchy Shell Bar -->
+  <!-- Simulated Omarchy Shell Top Bar -->
   <header class="shell-bar">
     <div class="bar-left">
       <span style="color: var(--accent); font-weight: 700;">❄ OMARCHMAS</span>
@@ -908,15 +765,15 @@
         <a class="ws-dot" href="#palette" title="Palette">2</a>
         <a class="ws-dot" href="#desktop" title="Desktop Preview">3</a>
         <a class="ws-dot" href="#wallpapers" title="Wallpapers">4</a>
-        <a class="ws-dot" href="#built" title="What We Built">5</a>
+        <a class="ws-dot" href="#built" title="What's Included">5</a>
       </div>
     </div>
 
     <div class="bar-center">
-      <span id="bar-clock">Dec 02 · 22:00</span>
-      <button id="countdown-pill" class="bar-pill" title="Click for Omarchmas popup · Right-click to cycle snowfall">
+      <span id="bar-clock">Dec · 22:00</span>
+      <button id="snow-toggle-pill" class="bar-pill" title="Toggle page snowfall">
         <span class="flake">❄</span>
-        <span id="bar-countdown-text">22d</span>
+        <span id="snow-toggle-label">Snow: on</span>
       </button>
     </div>
 
@@ -924,29 +781,9 @@
       <a href="#palette">Palette</a>
       <a href="#desktop">UI</a>
       <a href="#wallpapers">Scenes</a>
-      <a href="#built">Build</a>
+      <a href="#built">Files</a>
     </div>
   </header>
-
-  <!-- Interactive Omarchmas Bar Popup -->
-  <div id="omarchmas-popup" class="omarchmas-popup" role="dialog" aria-label="Omarchmas Controls">
-    <div class="popup-header">
-      <span class="popup-title">❄ Omarchmas</span>
-      <span id="popup-snow-badge" class="popup-badge">Snow: bg</span>
-    </div>
-    <div id="popup-headline" class="popup-headline">22 days, 2 hrs</div>
-    <div id="popup-sub" class="popup-sub">until Christmas Day</div>
-    <div class="advent-track">
-      <div id="advent-fill" class="advent-fill" style="width: 10%;"></div>
-    </div>
-    <div class="popup-sep"></div>
-    <div class="popup-label">SNOWFALL (LIVE PREVIEW)</div>
-    <div class="popup-btn-row">
-      <button class="popup-btn active" data-snow="behind">Behind</button>
-      <button class="popup-btn" data-snow="overlay">Overlay</button>
-      <button class="popup-btn" data-snow="off">Off</button>
-    </div>
-  </div>
 
   <!-- Hero Section -->
   <section id="top" class="hero">
@@ -956,12 +793,12 @@
     <div class="hero-scrim"></div>
 
     <div class="hero-card hearth-window">
-      <div class="eyebrow">❄ Omarchy 4.5 Custom Theme &amp; Festive Suite</div>
+      <div class="eyebrow">❄ Omarchy 4.5 Custom Theme</div>
       <h1>Welcome to <span>Omarchmas</span></h1>
       <p class="hero-desc">
         <strong>Cabin in the Woods</strong> meets a <strong>Traditional Western Christmas</strong> —
-        deep spruce-tinted charcoal timber, candlelit snow typography, Hearth Amber Gold &amp; Warm Balsam Pine shimmer borders,
-        frosted hearth blur, native desktop snowfall, and a seamless 4K living fireplace wallpaper.
+        deep spruce-tinted charcoal timber, candlelit snow typography, Hearth Amber Gold &amp; Warm Balsam Pine borders,
+        frosted Omarchy Shell overlays, hand-tuned btop, and a seamless 4K living fireplace wallpaper.
       </p>
 
       <div class="hero-stats">
@@ -970,16 +807,16 @@
           <div class="stat-lbl">Themed Apps</div>
         </div>
         <div class="stat-box">
-          <div class="stat-val">4K UHD</div>
-          <div class="stat-lbl">Living Hearth Loop</div>
+          <div class="stat-val">7</div>
+          <div class="stat-lbl">Frosted Shell Surfaces</div>
         </div>
         <div class="stat-box">
-          <div class="stat-val">4800K</div>
-          <div class="stat-lbl">Candlelight Tint</div>
+          <div class="stat-val">10</div>
+          <div class="stat-lbl">WebP &amp; 4K Video Scenes</div>
         </div>
         <div class="stat-box">
-          <div class="stat-val">100%</div>
-          <div class="stat-lbl">Auto-Reversible</div>
+          <div class="stat-val">14:1</div>
+          <div class="stat-lbl">Text Contrast</div>
         </div>
       </div>
 
@@ -988,7 +825,6 @@
         <a class="cta cta-secondary" href="#desktop">Explore Desktop Preview</a>
         <a class="cta cta-secondary" href="#wallpapers">View 10 Wallpapers</a>
         <a class="cta cta-secondary" href="https://github.com/tonydeagle/omarchy-omarchmas-theme" target="_blank" rel="noopener">GitHub Repo ↗</a>
-        <button id="hero-snow-btn" class="cta cta-secondary">Cycle Snowfall</button>
       </div>
     </div>
   </section>
@@ -997,7 +833,7 @@
     <!-- 1. Color Palette -->
     <section id="palette">
       <div class="section-head">
-        <div class="section-kicker">01 · Locked-In Palette (colors.toml)</div>
+        <div class="section-kicker">01 · Master Palette (colors.toml)</div>
         <h2>Warmed Spruce, Firelight Gold &amp; Candlelit Snow</h2>
         <p class="section-sub">
           Engineered for comfortable long sessions (~14:1 text contrast on deep spruce charcoal) while bathing every accent in warm firelight. Click any swatch to copy its hex code.
@@ -1014,66 +850,53 @@
     <!-- 2. Live Desktop UI Mockups -->
     <section id="desktop">
       <div class="section-head">
-        <div class="section-kicker">02 · Live Theme Elements</div>
+        <div class="section-kicker">02 · Theme Surfaces</div>
         <h2>Hyprland, Omarchy Shell, Terminal &amp; btop in Harmony</h2>
         <p class="section-sub">
-          Every card below uses the real <strong>Omarchmas</strong> border gradient (rotating smoothly in a 10-second firelight shimmer), 6px gentle rounding, frosted translucency, and warm amber window shadow.
+          Powered by <code>colors.toml</code>, seven frosted <code>shell.*.toml</code> overrides, and a custom festive <code>btop.theme</code>.
         </p>
       </div>
 
       <div class="desktop-grid">
-        <!-- Terminal: Starship + Fastfetch -->
+        <!-- Real Desktop Screenshot -->
         <div class="sim-card hearth-window">
           <div class="sim-titlebar">
-            <strong>Terminal · Starship &amp; Fastfetch</strong>
-            <span>JetBrainsMono Nerd Font</span>
+            <strong>Desktop Preview · Real Omarchy Session</strong>
+            <span>preview.png (2560×1440)</span>
+          </div>
+          <img id="preview-shot" class="real-shot-img" src="preview.png" alt="Omarchmas desktop screenshot" />
+          <div style="font-size: 11px; color: var(--muted);">
+            Click to view full-size — showing Foot terminal, Neovim syntax colors, frosted top bar, and Gold → Balsam Pine active border.
+          </div>
+        </div>
+
+        <!-- Terminal Palette Preview -->
+        <div class="sim-card hearth-window">
+          <div class="sim-titlebar">
+            <strong>Terminal · ANSI &amp; Syntax Harmony</strong>
+            <span>colors.toml → Foot / Alacritty / Ghostty / Kitty</span>
           </div>
           <div class="term-body">
-            <div>
-              <span style="color: var(--accent); font-weight: 700;">Omarchy Christmas Theme</span>
-              <span style="color: var(--frost); font-style: italic;"> main</span>
-              <span style="color: var(--pine);"> ✓ </span>
-              <span style="color: var(--accent);">❄ ❯</span>
-              <span style="color: var(--bright-fg);"> fastfetch</span>
-            </div>
-            <div class="ff-flex">
-              <div class="ff-tree"><span class="star">      ✦</span>
-     ▄█▄
-    ▄███▄
-   ▄█████▄
-  ▄███████▄
-    ▄███▄
-  ▄███████▄
- ▄█████████▄
-▄███████████▄
-<span class="trunk">     ███
-  ▄▄▄███▄▄▄</span>
-  OMARCHMAS</div>
-              <div class="ff-info">
-                <div><span class="k">OS:</span> Omarchy 4.5.0-3</div>
-                <div><span class="k">WM:</span> Hyprland (Lua + Shimmer)</div>
-                <div><span class="k2">Theme:</span> omarchmas
-                  <span class="dots-row">
-                    <i style="background:#1a231f;border:1px solid #697568"></i>
-                    <i style="background:#db5c4a"></i>
-                    <i style="background:#6fa166"></i>
-                    <i style="background:#e5a147"></i>
-                    <i style="background:#7a9bb5"></i>
-                    <i style="background:#c4767d"></i>
-                    <i style="background:#7cb0a3"></i>
-                    <i style="background:#f5ede0"></i>
-                  </span>
-                </div>
-                <div><span class="k2">Icons:</span> Yaru-sage</div>
-                <div><span class="k2">Font:</span> JetBrainsMono Nerd Font</div>
-                <div><span class="k3">Warmth:</span> hyprsunset 4800K</div>
-              </div>
-            </div>
-            <div>
-              <span style="color: var(--pine);">~/.config/omarchy/themes/omarchmas</span>
-              <span style="color: var(--holly);"> ● </span>
-              <span style="color: var(--accent);">❄ ❯</span>
-              <span style="color: var(--muted);"> _</span>
+            <div><span style="color: var(--pine);">~/omarchy-omarchmas-theme</span> <span style="color: var(--frost); font-style: italic;">main</span> <span style="color: var(--accent);">❯</span> <span style="color: var(--bright-fg);">omarchy theme current</span></div>
+            <div style="color: var(--fg); margin: 4px 0 12px;">omarchmas</div>
+            <div><span style="color: var(--muted);"># Hearth Amber Gold → Warm Balsam Pine border</span></div>
+            <div><span style="color: var(--twilight);">accent</span> = <span style="color: var(--accent);">"#e5a147"</span></div>
+            <div><span style="color: var(--twilight);">green</span>  = <span style="color: var(--pine);">"#6fa166"</span></div>
+            <div><span style="color: var(--twilight);">red</span>    = <span style="color: var(--holly);">"#db5c4a"</span></div>
+            <div><span style="color: var(--twilight);">orange</span> = <span style="color: var(--ember);">"#e07b3c"</span></div>
+            <div><span style="color: var(--twilight);">cyan</span>   = <span style="color: var(--frost);">"#7cb0a3"</span></div>
+            <div style="margin-top: 12px;">
+              <span style="color: var(--light-fg);">Palette:</span>
+              <span class="dots-row">
+                <i style="background:#1a231f;border:1px solid #697568"></i>
+                <i style="background:#db5c4a"></i>
+                <i style="background:#6fa166"></i>
+                <i style="background:#e5a147"></i>
+                <i style="background:#7a9bb5"></i>
+                <i style="background:#c4767d"></i>
+                <i style="background:#7cb0a3"></i>
+                <i style="background:#f5ede0"></i>
+              </span>
             </div>
           </div>
         </div>
@@ -1118,43 +941,12 @@
             <div class="launcher-sim">
               <div class="launcher-input">❯ omarchy theme set omarchmas</div>
               <div class="launcher-row selected"><span>❄ Omarchmas — Cabin Hearth</span><span>Active</span></div>
-              <div class="launcher-row"><span>Terminal · Ghostty / Foot / Alacritty</span><span>App</span></div>
-              <div class="launcher-row"><span>Toggle Snowfall · Behind / Overlay / Off</span><span>Plugin</span></div>
+              <div class="launcher-row"><span>Terminal · Foot / Alacritty / Ghostty</span><span>App</span></div>
+              <div class="launcher-row"><span>Neovim · aether.nvim Omarchmas</span><span>Editor</span></div>
             </div>
             <div class="lock-sim">
               <div class="lock-input">●●●●●●●●</div>
             </div>
-          </div>
-        </div>
-
-        <!-- Animated OMARCHMAS Screensaver -->
-        <div class="sim-card hearth-window">
-          <div class="sim-titlebar">
-            <strong>Screensaver · Custom ttfx ASCII Art</strong>
-            <span>screensaver.txt</span>
-          </div>
-          <div class="screensaver-wrap">
-            <pre class="screensaver-pre">        ✦                         ·     ✦                 ·
-                 ·                     ▄▄▄                        ✦
-                                     ▄█████▄       ·
-     ·        ✦                     ▄███████▄             ✦
-                                   ▄█████████▄
-                                  ▄███████████▄       ·
-                                   ▀█████████▀
-                                  ▄███████████▄
-                                 ▄█████████████▄
-                                ▄███████████████▄
-                                      ███
-  ·           ✦                       ███                    ·
-
-   ▄█████▄  ▄█████████▄  ▄███████ ▄███████  ▄███████ ▄█   █▄ ▄█████████▄  ▄███████ ▄███████
-  ███   ███ ███ ███ ███ ███   ███ ███   ███ ███      ███ ███ ███ ███ ███ ███   ███ ███
-  ███   ███ ███ ███ ███ ▄██▄▄▄███ ▄██▄▄▄██▀ ███     ▄███▄███ ███ ███ ███ ▄██▄▄▄███ ▀██████▄
-  ███   ███ ███ ███ ███ ███   ███ ███   ███ ███   █▄ ███ ███ ███ ███ ███ ███   ███      ███
-   ▀█████▀   ▀  ███  ▀  ███   ███ ███   ███ ███████▀ ███ ███  ▀  ███  ▀  ███   ███ ███████▀</pre>
-          </div>
-          <div style="font-size: 11px; color: var(--muted);">
-            Auto-swapped into <code style="color: var(--frost);">~/.config/omarchy/branding/screensaver.txt</code> on theme switch and restored cleanly on exit.
           </div>
         </div>
       </div>
@@ -1166,19 +958,19 @@
         <div class="section-kicker">03 · Curated Backgrounds (10 Scenes)</div>
         <h2>Living 4K Hearth &amp; Winter Cabin Gallery</h2>
         <p class="section-sub">
-          Click any wallpaper to view it full-size. Includes our seamless 4K looping fireplace &amp; snowfall video alongside your curated ultrawide cabins and winter photography.
+          Click any wallpaper to view it full-size. Includes a seamless 4K looping fireplace &amp; snowfall video alongside 9 crisp WebP winter cabin and Christmas scenes.
         </p>
       </div>
       <div id="gallery-grid" class="gallery-grid"></div>
     </section>
 
-    <!-- 4. What We Built -->
+    <!-- 4. What's Included -->
     <section id="built">
       <div class="section-head">
-        <div class="section-kicker">04 · Architecture &amp; Craftsmanship</div>
-        <h2>Everything We Built Together</h2>
+        <div class="section-kicker">04 · Repository Structure</div>
+        <h2>Clean, Drop-In Omarchy 4.5 Theme</h2>
         <p class="section-sub">
-          Designed interactively across four phases and tailored specifically to <strong>Omarchy 4.5.0-3</strong>'s Lua Hyprland, Quickshell, and template-driven theme engine.
+          Pure colors, shell surface styling, icons, and backgrounds — zero scripts or custom code required, ready for one-command install via <code>omarchy theme install</code>.
         </p>
       </div>
 
@@ -1186,7 +978,7 @@
         <div class="feature-card">
           <div class="feature-icon">MASTER PALETTE</div>
           <h3>Template-Driven Color Engine</h3>
-          <p>Locked in a warm spruce-charcoal &amp; firelight palette that auto-renders 18 Omarchy templates across terminals, editors, browser, and CLI tools.</p>
+          <p><code>colors.toml</code> drives Omarchy's template engine to theme Hyprland borders (Gold → Balsam Pine <code>45deg</code>), all four terminals, Neovim, Helix, VS Code, Chromium, Obsidian, and more.</p>
           <div class="file-chips">
             <span class="chip">colors.toml</span>
             <span class="chip">icons.theme</span>
@@ -1195,60 +987,46 @@
         </div>
 
         <div class="feature-card">
-          <div class="feature-icon">HYPRLAND EFFECTS</div>
-          <h3>Hearth Shimmer &amp; Frosted Blur</h3>
-          <p>Gold → Balsam Pine active border with a calm 10-second rotating shimmer, 6px gentle rounding, soft amber window glow, and shell layer blur rules.</p>
-          <div class="file-chips">
-            <span class="chip">hyprland.lua</span>
-          </div>
-        </div>
-
-        <div class="feature-card">
           <div class="feature-icon">OMARCHY SHELL</div>
           <h3>7 Frosted Surface Overrides</h3>
-          <p>Consistent translucent dark-spruce glass across the top bar, launcher, lock screen, menus, notifications, OSD popups, and polkit password dialogs.</p>
+          <p>Consistent translucent dark-spruce glass (<code>0.82–0.92α</code>) with Gold → Balsam Pine borders across the bar, launcher, lock screen, menus, notifications, OSD popups, and polkit dialogs.</p>
           <div class="file-chips">
             <span class="chip">shell.bar.toml</span>
             <span class="chip">shell.launcher.toml</span>
             <span class="chip">shell.lock.toml</span>
             <span class="chip">shell.menu.toml</span>
+            <span class="chip">shell.notifications.toml</span>
             <span class="chip">shell.polkit.toml</span>
+            <span class="chip">shell.popups.toml</span>
           </div>
         </div>
 
         <div class="feature-card">
-          <div class="feature-icon">QUICKSHELL PLUGIN</div>
-          <h3>Desktop Snowfall &amp; Countdown</h3>
-          <p>Native dual-kind plugin (<code>tonydeagle.omarchmas</code>) with a click-through particle snowfall overlay and a bar countdown pill + popup that auto-hides on other themes.</p>
+          <div class="feature-icon">SYSTEM MONITOR</div>
+          <h3>Hand-Tuned Festive btop</h3>
+          <p>Custom box outlines in Hearth Gold, Balsam Pine, Spiced Holly, and Glowing Ember paired with warm firelight load and temperature gradients.</p>
           <div class="file-chips">
-            <span class="chip">manifest.json</span>
-            <span class="chip">Service.qml</span>
-            <span class="chip">BarWidget.qml</span>
+            <span class="chip">btop.theme</span>
           </div>
         </div>
 
         <div class="feature-card">
-          <div class="feature-icon">4K CINEMAGRAPH</div>
-          <h3>Seamless Living Hearth Video</h3>
-          <p>Upscaled &amp; Contrast Adaptive Sharpened to 3840×2160 with smooth firelight flicker, rising firebox embers, and drifting snow strictly inside the cabin windowpanes.</p>
+          <div class="feature-icon">BACKGROUNDS</div>
+          <h3>4K Living Hearth + 9 WebP Scenes</h3>
+          <p>A seamless 3840×2160 looping stone fireplace &amp; falling-snow video wallpaper paired with 9 lightweight, metadata-stripped WebP cabin and winter scenes.</p>
           <div class="file-chips">
             <span class="chip">omarchmas-living-hearth.mp4</span>
-          </div>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">AUTO-REVERSIBLE HOOK</div>
-          <h3>Zero-Trace Theme Switching</h3>
-          <p>A <code>theme-set</code> hook swaps in the festive Starship prompt, Fastfetch pine tree, OMARCHMAS screensaver, and 4800K warmth — and restores your originals on exit.</p>
-          <div class="file-chips">
-            <span class="chip">omarchmas-theme-hook.sh</span>
-            <span class="chip">install-omarchmas.sh</span>
+            <span class="chip">9× .webp stills</span>
           </div>
         </div>
       </div>
 
       <div class="palette-group-title" style="margin-top: 36px;">Quick Commands (Click to Copy)</div>
       <div class="cmd-grid">
+        <div class="cmd-card" data-copy="omarchy theme install https://github.com/tonydeagle/omarchy-omarchmas-theme">
+          <div class="cmd-label">INSTALL THEME</div>
+          <div class="cmd-code">omarchy theme install https://github.com/tonydeagle/omarchy-omarchmas-theme</div>
+        </div>
         <div class="cmd-card" data-copy="omarchy theme set omarchmas">
           <div class="cmd-label">ACTIVATE THEME</div>
           <div class="cmd-code">omarchy theme set omarchmas</div>
@@ -1257,13 +1035,9 @@
           <div class="cmd-label">NEXT WALLPAPER</div>
           <div class="cmd-code">omarchy theme bg next</div>
         </div>
-        <div class="cmd-card" data-copy="omarchy-shell tonydeagle.omarchmas cycleSnow">
-          <div class="cmd-label">CYCLE SNOWFALL</div>
-          <div class="cmd-code">omarchy-shell tonydeagle.omarchmas cycleSnow</div>
-        </div>
-        <div class="cmd-card" data-copy="omarchy-launch-screensaver force">
-          <div class="cmd-label">PREVIEW SCREENSAVER</div>
-          <div class="cmd-code">omarchy-launch-screensaver force</div>
+        <div class="cmd-card" data-copy='omarchy font set "JetBrainsMono Nerd Font"'>
+          <div class="cmd-label">RECOMMENDED FONT</div>
+          <div class="cmd-code">omarchy font set "JetBrainsMono Nerd Font"</div>
         </div>
       </div>
     </section>
@@ -1355,25 +1129,38 @@
     document.querySelectorAll(".cmd-card").forEach(c => {
       c.addEventListener("click", () => copyText(c.dataset.copy));
     });
+    document.getElementById("hero-install-btn").addEventListener("click", () => {
+      copyText("omarchy theme install https://github.com/tonydeagle/omarchy-omarchmas-theme");
+    });
 
     // ---------- Wallpaper Gallery ----------
     const wallpapers = [
       { file: "backgrounds/omarchmas-living-hearth.mp4", title: "Living Cabin Hearth", meta: "3840×2160 · 4K Loop", video: true },
-      { file: "backgrounds/Gemini_Generated_Image_3sgxqg3sgxqg3sgx.jpg", title: "Frosted Window Lanterns", meta: "3200×1344 · 21:9" },
-      { file: "backgrounds/Gemini_Generated_Image_521zt4521zt4521z.jpg", title: "Western Mountain Cabin", meta: "3200×1344 · 21:9" },
-      { file: "backgrounds/Gemini_Generated_Image_c9zxsqc9zxsqc9zx.jpg", title: "Snowy Spruce Retreat", meta: "3200×1344 · 21:9" },
-      { file: "backgrounds/omarchmas-evergreen-glow.jpg", title: "Evergreen & Brass Glow", meta: "Palette-Matched" },
-      { file: "backgrounds/aaron-burden-wPy71r8Hi_s-unsplash.jpg", title: "Golden Frost Crystal", meta: "4170×3128" },
-      { file: "backgrounds/annie-spratt-V705bwrTnQI-unsplash.jpg", title: "Frosted Tree Bokeh", meta: "3999×2662" },
-      { file: "backgrounds/brigitta-schneiter-_SB32j-cVrU-unsplash.jpg", title: "Winter Forest Tomten", meta: "5184×3456" },
-      { file: "backgrounds/joel-jasmin-forestbird-efuwb5eBDrI-unsplash.jpg", title: "Alpine Pines & Mist", meta: "5701×3801" },
-      { file: "backgrounds/pigoff-photography-zSGFGTed0zw-unsplash.jpg", title: "Golden Snow Road", meta: "3000×2250" },
+      { file: "backgrounds/Gemini_Generated_Image_3sgxqg3sgxqg3sgx.webp", title: "Frosted Window Lanterns", meta: "3200×1344 · WebP" },
+      { file: "backgrounds/Gemini_Generated_Image_521zt4521zt4521z.webp", title: "Western Mountain Cabin", meta: "3200×1344 · WebP" },
+      { file: "backgrounds/Gemini_Generated_Image_c9zxsqc9zxsqc9zx.webp", title: "Snowy Spruce Retreat", meta: "3200×1344 · WebP" },
+      { file: "backgrounds/omarchmas-evergreen-glow.webp", title: "Evergreen & Brass Glow", meta: "1376×768 · WebP" },
+      { file: "backgrounds/aaron-burden-wPy71r8Hi_s-unsplash.webp", title: "Golden Frost Crystal", meta: "3840×2880 · WebP" },
+      { file: "backgrounds/annie-spratt-V705bwrTnQI-unsplash.webp", title: "Frosted Tree Bokeh", meta: "3840×2556 · WebP" },
+      { file: "backgrounds/brigitta-schneiter-_SB32j-cVrU-unsplash.webp", title: "Winter Forest Tomten", meta: "3840×2560 · WebP" },
+      { file: "backgrounds/joel-jasmin-forestbird-efuwb5eBDrI-unsplash.webp", title: "Alpine Pines & Mist", meta: "3840×2560 · WebP" },
+      { file: "backgrounds/pigoff-photography-zSGFGTed0zw-unsplash.webp", title: "Golden Snow Road", meta: "3000×2250 · WebP" },
     ];
 
     const gallery = document.getElementById("gallery-grid");
     const lightbox = document.getElementById("lightbox");
     const lbMedia = document.getElementById("lightbox-media");
     const lbCap = document.getElementById("lightbox-caption");
+
+    function openLightbox(html, caption) {
+      lbMedia.innerHTML = html;
+      lbCap.textContent = caption;
+      lightbox.classList.add("open");
+    }
+
+    document.getElementById("preview-shot").addEventListener("click", () => {
+      openLightbox(`<img src="preview.png" alt="Omarchmas Desktop Preview" />`, "Omarchmas — Real Desktop Session (2560×1440)");
+    });
 
     wallpapers.forEach(w => {
       const card = document.createElement("div");
@@ -1390,11 +1177,12 @@
         </div>
       `;
       card.addEventListener("click", () => {
-        lbMedia.innerHTML = w.video
-          ? `<video autoplay muted loop controls playsinline><source src="${w.file}" type="video/mp4"></video>`
-          : `<img src="${w.file}" alt="${w.title}" />`;
-        lbCap.textContent = `${w.title} — ${w.meta}`;
-        lightbox.classList.add("open");
+        openLightbox(
+          w.video
+            ? `<video autoplay muted loop controls playsinline><source src="${w.file}" type="video/mp4"></video>`
+            : `<img src="${w.file}" alt="${w.title}" />`,
+          `${w.title} — ${w.meta}`
+        );
       });
       gallery.appendChild(card);
     });
@@ -1409,70 +1197,39 @@
       if (e.key === "Escape") {
         lightbox.classList.remove("open");
         lbMedia.innerHTML = "";
-        popup.classList.remove("open");
-        pill.classList.remove("open");
       }
     });
 
-    // ---------- Live Countdown & Clock (mirroring BarWidget.qml) ----------
-    function updateClockAndCountdown() {
+    // ---------- Live Bar Clock ----------
+    function updateClock() {
       const now = new Date();
-      const clockStr = now.toLocaleString(undefined, { weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false });
-      document.getElementById("bar-clock").textContent = clockStr;
-
-      const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
-      if (m === 11 && d === 25) {
-        document.getElementById("bar-countdown-text").textContent = "Dec 25";
-        document.getElementById("popup-headline").textContent = "Merry Omarchmas!";
-        document.getElementById("popup-sub").textContent = "Warm hearth & winter peace";
-        document.getElementById("advent-fill").style.width = "100%";
-        return;
-      }
-      const targetYear = (m === 11 && d > 25) ? y + 1 : y;
-      const target = new Date(targetYear, 11, 25, 0, 0, 0);
-      const diffMs = Math.max(0, target - now);
-      const totalMin = Math.floor(diffMs / 60000);
-      const days = Math.floor(totalMin / 1440);
-      const hours = Math.floor((totalMin % 1440) / 60);
-      const mins = totalMin % 60;
-
-      document.getElementById("bar-countdown-text").textContent = days > 0 ? `${days}d` : `${hours}h`;
-      document.getElementById("popup-headline").textContent = days > 0
-        ? `${days} ${days === 1 ? "day" : "days"}, ${hours} ${hours === 1 ? "hr" : "hrs"}`
-        : `${hours} ${hours === 1 ? "hr" : "hrs"}, ${mins} min`;
-      document.getElementById("popup-sub").textContent = "until Christmas Day";
-
-      let prog = 0;
-      if (m === 11 && d < 25) {
-        const s = new Date(y, 11, 1).getTime();
-        const e = new Date(y, 11, 25).getTime();
-        prog = Math.max(4, Math.min(100, ((now.getTime() - s) / (e - s)) * 100));
-      }
-      document.getElementById("advent-fill").style.width = prog.toFixed(1) + "%";
+      document.getElementById("bar-clock").textContent = now.toLocaleString(undefined, {
+        weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false
+      });
     }
-    updateClockAndCountdown();
-    setInterval(updateClockAndCountdown, 30000);
+    updateClock();
+    setInterval(updateClock, 30000);
 
-    // ---------- Snowfall Engine (mirroring Service.qml) ----------
+    // ---------- Subtle Page Snowfall ----------
     const snowCanvas = document.getElementById("snow-canvas");
     const ctx = snowCanvas.getContext("2d");
-    let snowMode = "behind";
+    let snowOn = true;
     let flakes = [];
 
     function resizeSnow() {
       snowCanvas.width = window.innerWidth;
       snowCanvas.height = window.innerHeight;
-      flakes = Array.from({ length: 58 }, () => {
+      flakes = Array.from({ length: 52 }, () => {
         const depth = Math.random();
         return {
           x: Math.random() * snowCanvas.width,
           y: Math.random() * snowCanvas.height,
-          r: 1.0 + depth * 2.5,
-          vy: 14 + depth * 28,
-          drift: 8 + depth * 18,
+          r: 1.0 + depth * 2.4,
+          vy: 14 + depth * 26,
+          drift: 8 + depth * 16,
           phase: Math.random() * Math.PI * 2,
           freq: 0.45 + Math.random() * 0.65,
-          alpha: 0.25 + depth * 0.50,
+          alpha: 0.22 + depth * 0.45,
           warm: Math.random() < 0.14
         };
       });
@@ -1485,7 +1242,7 @@
     function tickSnow(ts) {
       const dt = Math.min(0.05, (ts - lastTs) / 1000);
       lastTs = ts;
-      if (snowMode !== "off") {
+      if (snowOn) {
         elapsed += dt;
         const w = snowCanvas.width, h = snowCanvas.height;
         ctx.clearRect(0, 0, w, h);
@@ -1507,45 +1264,10 @@
     }
     requestAnimationFrame(tickSnow);
 
-    function setSnowMode(mode) {
-      snowMode = mode;
-      snowCanvas.className = "mode-" + mode;
-      document.getElementById("popup-snow-badge").textContent =
-        mode === "off" ? "Snow off" : (mode === "overlay" ? "Snow: top" : "Snow: bg");
-      document.querySelectorAll(".popup-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.snow === mode);
-      });
-    }
-
-    function cycleSnow() {
-      const order = ["behind", "overlay", "off"];
-      setSnowMode(order[(order.indexOf(snowMode) + 1) % order.length]);
-      showToast("Snowfall: " + snowMode);
-    }
-
-    const pill = document.getElementById("countdown-pill");
-    const popup = document.getElementById("omarchmas-popup");
-    pill.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isOpen = popup.classList.toggle("open");
-      pill.classList.toggle("open", isOpen);
-    });
-    pill.addEventListener("contextmenu", (e) => {
-      e.preventDefault();
-      cycleSnow();
-    });
-    document.getElementById("hero-snow-btn").addEventListener("click", cycleSnow);
-    document.getElementById("hero-install-btn").addEventListener("click", () => {
-      copyText("omarchy theme install https://github.com/tonydeagle/omarchy-omarchmas-theme");
-    });
-    document.querySelectorAll(".popup-btn").forEach(b => {
-      b.addEventListener("click", () => setSnowMode(b.dataset.snow));
-    });
-    document.addEventListener("click", (e) => {
-      if (!popup.contains(e.target) && e.target !== pill) {
-        popup.classList.remove("open");
-        pill.classList.remove("open");
-      }
+    document.getElementById("snow-toggle-pill").addEventListener("click", () => {
+      snowOn = !snowOn;
+      snowCanvas.classList.toggle("off", !snowOn);
+      document.getElementById("snow-toggle-label").textContent = snowOn ? "Snow: on" : "Snow: off";
     });
   </script>
 </body>
